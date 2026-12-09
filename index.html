@@ -135,18 +135,30 @@
       <div class="wrap">
         <div class="section-heading split-heading">
           <div><p class="eyebrow">Pacific Apartments</p><h2 id="gallery-title">Galleria fotografica</h2></div>
-          <a class="text-link" id="all-photos" href="images/gallery/villa-esterno-1600.webp">Vedi tutte le foto <span class="arrow up-right" aria-hidden="true"></span></a>
+          <a class="text-link" id="all-photos" href="images/gallery/gallery-veranda.webp">Vedi tutte le foto <span class="arrow up-right" aria-hidden="true"></span></a>
         </div>
         <div class="gallery">
-          <div class="gallery-row gallery-feature">
-            <a class="photo" href="images/gallery/villa-esterno-1600.webp" data-photo aria-label="Ingrandisci: Vista della villa">
-              <img src="images/villa-esterno-480.webp" srcset="images/villa-esterno-480.webp 480w, images/gallery/villa-esterno-1600.webp 1600w" sizes="(max-width: 650px) 90vw, 65vw" alt="Vista della villa" width="480" height="360" loading="lazy">
+          <div class="gallery-feature">
+            <a class="photo" href="images/gallery/gallery-veranda.webp" data-photo aria-label="Ingrandisci: Il patio">
+              <img src="images/gallery/gallery-veranda-640.webp" srcset="images/gallery/gallery-veranda-640.webp 640w, images/gallery/gallery-veranda.webp 1672w" sizes="(max-width: 650px) 90vw, (max-width: 1422px) 62vw, 880px" alt="Patio arredato affacciato sul giardino" width="1672" height="941" loading="lazy">
+              <span class="photo-label" aria-hidden="true">Il patio <span class="arrow up-right"></span></span>
             </a>
-            <a class="photo" href="images/gallery/villa-terrazza-1600.webp" data-photo aria-label="Ingrandisci: Tavolo in veranda">
-              <img src="images/villa-terrazza-480.webp" srcset="images/villa-terrazza-480.webp 480w, images/gallery/villa-terrazza-1600.webp 900w" sizes="(max-width: 650px) 60vw, 30vw" alt="Tavolo in veranda" width="480" height="853" loading="lazy">
+            <a class="photo" href="images/gallery/gallery-villa-pineta.webp" data-photo aria-label="Ingrandisci: La villa nella pineta">
+              <img src="images/gallery/gallery-villa-pineta-640.webp" srcset="images/gallery/gallery-villa-pineta-640.webp 640w, images/gallery/gallery-villa-pineta.webp 1448w" sizes="(max-width: 650px) 45vw, (max-width: 1422px) 29vw, 400px" alt="Facciata della villa mediterranea tra i pini" width="1448" height="1086" loading="lazy">
+              <span class="photo-label" aria-hidden="true">La villa nella pineta <span class="arrow up-right"></span></span>
+            </a>
+            <a class="photo" href="images/gallery/gallery-giardino.webp" data-photo aria-label="Ingrandisci: Il giardino">
+              <img src="images/gallery/gallery-giardino-640.webp" srcset="images/gallery/gallery-giardino-640.webp 640w, images/gallery/gallery-giardino.webp 1448w" sizes="(max-width: 650px) 45vw, (max-width: 1422px) 29vw, 400px" alt="Vialetto verde davanti alla villa" width="1448" height="1086" loading="lazy">
+              <span class="photo-label" aria-hidden="true">Il giardino <span class="arrow up-right"></span></span>
             </a>
           </div>
-          <div class="gallery-row gallery-details">
+          <div class="gallery-details">
+            <a class="photo" href="images/gallery/villa-esterno-1600.webp" data-photo aria-label="Ingrandisci: Vista della villa">
+              <img src="images/villa-esterno-480.webp" alt="Vista della villa" width="480" height="360" loading="lazy">
+            </a>
+            <a class="photo" href="images/gallery/villa-terrazza-1600.webp" data-photo aria-label="Ingrandisci: Tavolo in veranda">
+              <img src="images/villa-terrazza-480.webp" alt="Tavolo in veranda" width="480" height="853" loading="lazy">
+            </a>
             <a class="photo" href="images/gallery/villa-interno-1600.webp" data-photo aria-label="Ingrandisci: Interno della villa">
               <img src="images/villa-interno-480.webp" srcset="images/villa-interno-480.webp 480w, images/gallery/villa-interno-1600.webp 1600w" sizes="(max-width: 650px) 60vw, 30vw" alt="Interno della villa" width="480" height="360" loading="lazy">
             </a>
@@ -218,7 +230,7 @@
 
   <dialog id="lightbox" aria-label="Galleria fotografica">
     <div class="lightbox-image"><img id="large-photo" alt=""></div>
-    <p id="photo-caption" class="lightbox-caption" aria-live="polite"></p>
+    <p class="lightbox-caption" aria-live="polite"><span id="photo-caption"></span><span id="photo-position"></span></p>
     <div class="lightbox-controls">
       <button id="photo-prev" type="button" class="icon-button" aria-label="Fotografia precedente"><span class="arrow left" aria-hidden="true"></span></button>
       <button id="photo-close" type="button" class="button button-sand">Chiudi</button>

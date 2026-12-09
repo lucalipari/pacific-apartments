@@ -344,16 +344,34 @@ hostex-booking-widget { display: block; width: 100%; max-width: 100%; }
 .gallery-section { background: var(--navy); color: var(--ivory); }
 .gallery-section h2 { color: var(--ivory); }
 .gallery-section .eyebrow { color: var(--gold); }
-.gallery { display: grid; gap: clamp(10px, 1.5vw, 20px); }
-.gallery-row { display: grid; gap: inherit; }
-.gallery-feature { grid-template-columns: minmax(0, 2.36fr) minmax(0, 1fr); }
-.gallery-details { grid-template-columns: minmax(0, 1.33fr) minmax(0, .75fr) minmax(0, 1.33fr); }
-.photo { display: block; min-width: 0; overflow: hidden; border-radius: 9px; background: #052d3b; }
-.gallery-feature .photo:first-child { border-radius: 40% 40% 9px 9px / 17% 17% 9px 9px; }
-.gallery-feature .photo { aspect-ratio: .68; }
-.gallery-feature .photo:first-child { aspect-ratio: 1.6; }
-.gallery-details .photo { aspect-ratio: 4 / 3; }
-.gallery-details .photo:nth-child(2) { aspect-ratio: 3 / 4; }
+.gallery { display: grid; gap: clamp(14px, 2vw, 28px); }
+.gallery-feature, .gallery-details { display: grid; gap: clamp(8px, 1.25vw, 17px); }
+.gallery-feature {
+  grid-template-columns: minmax(0, 2.24fr) minmax(0, 1fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  aspect-ratio: 2.28;
+}
+.photo { position: relative; display: block; min-width: 0; min-height: 0; overflow: hidden; border-radius: 9px; background: #052d3b; }
+.gallery-feature .photo:first-child { grid-row: span 2; border-radius: 36% 36% 9px 9px / 16% 16% 9px 9px; }
+.photo-label {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 7px;
+  padding: clamp(12px, 2.3vw, 29px);
+  background: linear-gradient(transparent, #04232be6);
+  color: var(--ivory);
+  font-family: var(--display);
+  font-size: clamp(1.3rem, 3vw, 2.6rem);
+  font-weight: 650;
+  line-height: 1;
+  pointer-events: none;
+}
+.photo-label .arrow { color: var(--gold); }
+.gallery-details { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.gallery-details .photo { aspect-ratio: 1.42; }
 .photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
 .photo:hover img, .photo:focus-visible img { transform: scale(1.025); }
 .destinations a:hover img { transform: scale(1.045); }
@@ -401,7 +419,16 @@ footer { background: var(--navy); color: var(--ivory); }
 body:has(#lightbox[open]) { overflow: hidden; }
 .lightbox-image { display: grid; place-items: center; min-height: 0; }
 .lightbox-image img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
-.lightbox-caption { text-align: center; font-size: .86rem; }
+.lightbox-caption {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 3px 14px;
+  text-align: center;
+  font-size: .88rem;
+}
+#photo-position { color: var(--gold); font-variant-numeric: tabular-nums; }
 .lightbox-controls { display: flex; justify-content: center; align-items: center; gap: clamp(12px, 4vw, 32px); }
 
 @media (max-width: 980px) {
@@ -432,11 +459,12 @@ body:has(#lightbox[open]) { overflow: hidden; }
   .villa-grid h2 br { display: none; }
   .olive-sprig { top: -7px; right: 13px; }
   .split-heading { align-items: start; flex-direction: column; }
-  .gallery { grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr); }
-  .gallery-row { display: contents; }
-  .gallery-feature .photo:first-child { grid-column: 1 / -1; aspect-ratio: 1.48; }
-  .gallery-feature .photo:not(:first-child), .gallery-details .photo:nth-child(2) { aspect-ratio: .64; }
-  .gallery-details .photo:not(:nth-child(2)) { aspect-ratio: 1.33; }
+  .gallery-feature { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; aspect-ratio: auto; }
+  .gallery-feature .photo { aspect-ratio: 4 / 3; }
+  .gallery-feature .photo:first-child { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 1.65; }
+  .gallery-details { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .gallery-details .photo { grid-column: span 2; }
+  .gallery-details .photo:nth-child(-n + 2) { grid-column: span 3; }
   .destinations { grid-template-columns: minmax(0, 1fr); }
   .destinations a { min-height: 225px; }
   .destination-feature a { min-height: 290px; }

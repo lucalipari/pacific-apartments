@@ -181,6 +181,7 @@ request.addEventListener('submit', async event => {
 const lightbox = document.querySelector('#lightbox');
 const largePhoto = document.querySelector('#large-photo');
 const photoCaption = document.querySelector('#photo-caption');
+const photoPosition = document.querySelector('#photo-position');
 const gallery = Array.from(document.querySelectorAll('[data-photo]'));
 let currentPhoto = 0;
 
@@ -189,7 +190,8 @@ function showPhoto(index) {
   const photo = gallery[currentPhoto];
   largePhoto.src = photo.href;
   largePhoto.alt = photo.querySelector('img').alt;
-  photoCaption.textContent = `${largePhoto.alt} · ${currentPhoto + 1} di ${gallery.length}`;
+  photoCaption.textContent = largePhoto.alt;
+  photoPosition.textContent = `${currentPhoto + 1} di ${gallery.length}`;
   if (!lightbox.open) lightbox.showModal();
 }
 
