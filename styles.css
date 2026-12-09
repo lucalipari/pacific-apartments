@@ -322,6 +322,48 @@ hostex-booking-widget { display: block; width: 100%; max-width: 100%; }
   .booking-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
+.villa-amenities { background: var(--ivory); }
+.amenities-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+  min-height: 112px;
+  margin-block: 0;
+  padding: 14px 0;
+  border-block: 1px solid var(--sand);
+  list-style: none;
+}
+.amenities-list li {
+  display: flex;
+  align-items: center;
+  gap: clamp(9px, 1.1vw, 17px);
+  min-width: 0;
+  min-height: 48px;
+  padding-inline: clamp(9px, 1.4vw, 22px);
+}
+.amenities-list li + li { border-inline-start: 1px solid var(--sand); }
+.amenities-list svg { width: clamp(25px, 2.7vw, 39px); height: auto; flex: none; color: var(--navy); }
+.amenities-list h3 { font-size: clamp(1.25rem, 1.75vw, 1.65rem); font-weight: 700; }
+.amenities-list p { margin-top: 3px; color: var(--muted); font-size: .79rem; line-height: 1.35; }
+
+@media (max-width: 980px) {
+  .amenities-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 0; padding-block: 19px; }
+  .amenities-list li { flex: 0 0 calc(100% / 3); }
+  .amenities-list li:nth-child(4) { border-inline-start: 0; }
+}
+@media (max-width: 650px) {
+  .amenities-list li { flex-basis: 50%; }
+  .amenities-list li:nth-child(4) { border-inline-start: 1px solid var(--sand); }
+  .amenities-list li:nth-child(odd) { border-inline-start: 0; }
+  .amenities-list li:last-child { justify-content: center; }
+}
+@media (max-width: 420px) {
+  .amenities-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 4px; }
+  .amenities-list li { min-height: 60px; padding-block: 9px; }
+  .amenities-list li:nth-child(n + 2) { border-inline-start: 0; border-top: 1px solid var(--sand); }
+  .amenities-list li:last-child { justify-content: start; }
+}
+
 .villa-section { padding-top: clamp(28px, 4vw, 56px); }
 .villa-grid { display: grid; grid-template-columns: minmax(0, 1.24fr) minmax(0, .76fr); gap: clamp(28px, 8vw, 116px); align-items: center; }
 .villa-photo { position: relative; isolation: isolate; margin: 0 13px 15px 0; }
