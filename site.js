@@ -1,6 +1,6 @@
 const menu = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#navigation');
-const compactNavigation = matchMedia('(max-width: 790px)');
+const compactNavigation = matchMedia('(max-width: 980px)');
 
 function setMenu(open) {
   navigation.hidden = compactNavigation.matches && !open;
@@ -26,12 +26,42 @@ navigation.addEventListener('click', event => {
   target.setAttribute('tabindex', '-1');
   target.focus({ preventScroll: true });
 });
-document.querySelector('.site-header').addEventListener('keydown', event => {
+const header = document.querySelector('.site-header');
+header.addEventListener('keydown', event => {
   if (event.key === 'Escape' && compactNavigation.matches && !navigation.hidden) {
     setMenu(false);
     menu.focus();
   }
 });
+
+const sectionLinks = [...navigation.querySelectorAll('a[href^="#"]')];
+const sectionTargets = sectionLinks
+  .map(link => document.querySelector(link.hash))
+  .sort((first, second) => first.offsetTop - second.offsetTop);
+let scrollFrame;
+
+function updateNavigation() {
+  const marker = header.getBoundingClientRect().bottom + Math.min(125, innerHeight * .18);
+  let current = sectionTargets[0];
+  for (const section of sectionTargets) {
+    if (section.getBoundingClientRect().top <= marker) current = section;
+  }
+  for (const link of sectionLinks) {
+    if (link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+  header.classList.toggle('scrolled', window.scrollY > 24);
+  scrollFrame = undefined;
+}
+
+function scheduleNavigationUpdate() {
+  if (scrollFrame === undefined) scrollFrame = requestAnimationFrame(updateNavigation);
+}
+
+window.addEventListener('scroll', scheduleNavigationUpdate, { passive: true });
+window.addEventListener('resize', scheduleNavigationUpdate);
+window.addEventListener('load', scheduleNavigationUpdate);
+updateNavigation();
 
 const hero = document.querySelector('.hero');
 const slides = Array.from(hero.querySelectorAll('.hero-photo'));
