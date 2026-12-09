@@ -26,7 +26,7 @@
   --display: Cormorant, Georgia, serif;
   --gutter: clamp(20px, 5vw, 80px);
   --header-height: 78px;
-  --booking-overlap: 54px;
+  --hero-bottom-inset: 54px;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -145,7 +145,7 @@ em { font-weight: 500; }
   display: grid;
   align-items: center;
   min-height: max(580px, 75svh);
-  padding-block: calc(var(--header-height) + 52px) calc(var(--booking-overlap) + 76px);
+  padding-block: calc(var(--header-height) + 52px) calc(var(--hero-bottom-inset) + 76px);
   color: var(--ivory);
   background: var(--navy);
 }
@@ -175,7 +175,7 @@ em { font-weight: 500; }
   position: absolute;
   z-index: 3;
   right: max(var(--gutter), calc((100vw - 1280px) / 2));
-  bottom: calc(var(--booking-overlap) + 19px);
+  bottom: calc(var(--hero-bottom-inset) + 19px);
   display: flex;
   align-items: center;
   gap: 3px;
@@ -199,11 +199,8 @@ em { font-weight: 500; }
 .split-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; }
 
 .booking-section {
-  position: relative;
-  z-index: 3;
-  margin-top: calc(-1 * var(--booking-overlap));
-  padding-block: 0 clamp(58px, 6vw, 92px);
-  background: linear-gradient(transparent var(--booking-overlap), var(--ivory) var(--booking-overlap));
+  padding-block: clamp(18px, 3vw, 42px) clamp(58px, 6vw, 92px);
+  background: var(--ivory);
 }
 .booking-shell {
   padding: clamp(19px, 3.5vw, 49px);
@@ -474,7 +471,7 @@ body:has(#lightbox[open]) { overflow: hidden; }
 .lightbox-controls { display: flex; justify-content: center; align-items: center; gap: clamp(12px, 4vw, 32px); }
 
 @media (max-width: 980px) {
-  :root { --header-height: 68px; --booking-overlap: 40px; }
+  :root { --header-height: 68px; --hero-bottom-inset: 40px; }
   .header-inner { gap: 12px; }
   .site-header .menu-toggle:not([hidden]) { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; margin-left: auto; padding: 5px 0 5px 10px; border: 0; background: transparent; color: var(--ivory); font-size: .85rem; font-weight: 700; }
   .menu-icon { position: relative; width: 18px; height: 12px; border-block: 1px solid currentColor; }
@@ -487,14 +484,14 @@ body:has(#lightbox[open]) { overflow: hidden; }
   .hero h1 { font-size: clamp(4.4rem, 11vw, 7rem); }
 }
 @media (max-width: 650px) {
-  :root { --booking-overlap: 27px; }
-  .hero { min-height: max(540px, 75svh); padding-block: calc(var(--header-height) + 45px) calc(var(--booking-overlap) + 72px); }
+  :root { --hero-bottom-inset: 27px; }
+  .hero { min-height: max(540px, 75svh); padding-block: calc(var(--header-height) + 45px) calc(var(--hero-bottom-inset) + 72px); }
   .hero h1 { font-size: clamp(3.65rem, 14vw, 5.75rem); }
   .hero-photo { object-position: 59% 50%; }
   .hero-media::after { background: linear-gradient(90deg, #041f2cda, #092b3978 71%, #092b394f), linear-gradient(0deg, #041f2c8a, transparent 42%); }
   .hero-actions { margin-top: 21px; }
   .hero .button { min-height: 44px; padding-inline: 13px; gap: 8px; font-size: .78rem; }
-  .hero-controls { bottom: calc(var(--booking-overlap) + 10px); }
+  .hero-controls { bottom: calc(var(--hero-bottom-inset) + 10px); }
   .booking-shell { width: calc(100% - 24px); padding: 17px 11px 12px; }
   .booking-shell .section-heading { padding: 7px 8px 0; }
   .villa-grid { grid-template-columns: minmax(0, 1fr); gap: 25px; }
