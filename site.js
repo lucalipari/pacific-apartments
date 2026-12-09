@@ -91,32 +91,61 @@ customElements.whenDefined(widgetElement).then(() => {
 });
 document.head.append(widgetScript);
 
-const today = new Date();
 const request = document.querySelector('#request');
 const arrival = document.querySelector('#arrival');
 const departure = document.querySelector('#departure');
-const status = document.querySelector('#status');
+const fullName = document.querySelector('#name');
+const message = document.querySelector('#message');
+const requestStatus = document.querySelector('#status');
+const submitRequest = request.querySelector('button[type="submit"]');
+const today = new Date();
 const todayLocal = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+function validateDates() {
+  const validOrder = !arrival.value || !departure.value || departure.value > arrival.value;
+  departure.setCustomValidity(validOrder ? '' : 'La data di partenza deve essere successiva alla data di arrivo.');
+}
+
+function validateText() {
+  fullName.setCustomValidity(fullName.value.trim() ? '' : 'Inserisci nome e cognome.');
+  message.setCustomValidity(message.value.trim() ? '' : 'Inserisci un messaggio.');
+}
 
 arrival.min = todayLocal;
 departure.min = todayLocal;
-arrival.addEventListener('change', () => {
-  departure.min = arrival.value || todayLocal;
-});
-request.addEventListener('submit', event => {
+arrival.addEventListener('input', validateDates);
+departure.addEventListener('input', validateDates);
+fullName.addEventListener('input', validateText);
+message.addEventListener('input', validateText);
+
+request.addEventListener('submit', async event => {
   event.preventDefault();
-  if (departure.value <= arrival.value) {
-    status.textContent = 'La partenza deve essere successiva all’arrivo.';
-    departure.focus();
-    return;
+  if (submitRequest.disabled) return;
+
+  validateDates();
+  validateText();
+  if (!request.reportValidity()) return;
+
+  submitRequest.disabled = true;
+  requestStatus.textContent = 'Invio in corso…';
+  try {
+    const response = await fetch(request.action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(new FormData(request)),
+    });
+    if (!response.ok) throw new Error('Invio non riuscito');
+
+    request.reset();
+    validateDates();
+    fullName.setCustomValidity('');
+    message.setCustomValidity('');
+    requestStatus.textContent = 'Grazie per averci contattato! Abbiamo ricevuto la tua richiesta e ti risponderemo al più presto.';
+  } catch {
+    requestStatus.textContent = 'Non è stato possibile inviare la richiesta. Riprova tra poco.';
+  } finally {
+    submitRequest.disabled = false;
   }
-  const lines = [
-    ['Nome', '#name'], ['Email', '#email'], ['Arrivo', '#arrival'],
-    ['Partenza', '#departure'], ['Ospiti', '#guests'], ['Messaggio', '#message'],
-  ];
-  const body = lines.map(([label, selector]) => label + ': ' + request.querySelector(selector).value).join('\n');
-  status.textContent = 'Si aprirà il programma email. Inserisci il destinatario prima di inviare.';
-  location.href = 'mailto:?subject=' + encodeURIComponent('Richiesta Pacific Apartments') + '&body=' + encodeURIComponent(body);
 });
 
 const lightbox = document.querySelector('#lightbox');

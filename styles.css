@@ -185,7 +185,9 @@ em { font-weight: 500; }
 .note { color: var(--muted); font-size: .82rem; }
 .booking-actions { display: grid; gap: 10px; margin-top: auto; padding-top: 17px; }
 .booking-actions .button { width: 100%; }
-.booking-request .form-status:empty, #hostex-status:empty { display: none; }
+.booking-request .form-status:empty { position: absolute; }
+.booking-request button:disabled { opacity: .7; cursor: wait; }
+#hostex-status:empty { display: none; }
 hostex-booking-widget { display: block; width: 100%; max-width: 100%; }
 .booking-channels .channel-options {
   display: grid;

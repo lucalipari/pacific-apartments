@@ -63,24 +63,29 @@
             <p id="hostex-status" class="note" role="status"></p>
             <noscript><p class="note">Attiva JavaScript per consultare le date su Hostex.</p></noscript>
           </div>
-          <form id="request" class="booking-panel booking-request" aria-labelledby="request-title">
+          <form id="request" class="booking-panel booking-request" aria-labelledby="request-title" aria-describedby="request-privacy" method="POST" action="/" name="richiesta-informazioni" data-netlify="true" netlify-honeypot="bot-field">
             <h3 id="request-title">Richiedi informazioni</h3>
+            <input type="hidden" name="form-name" value="richiesta-informazioni">
+            <div hidden>
+              <label>Lascia vuoto questo campo <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+            </div>
             <div class="form-grid">
-              <label>Arrivo <input id="arrival" type="date" required></label>
-              <label>Partenza <input id="departure" type="date" required></label>
-              <label>Ospiti
-                <select id="guests">
+              <label>Data di arrivo <input id="arrival" name="arrivo" type="date" required></label>
+              <label>Data di partenza <input id="departure" name="partenza" type="date" required></label>
+              <label>Numero di ospiti
+                <select id="guests" name="ospiti" required>
                   <option>1</option><option>2</option><option>3</option>
                   <option>4</option><option selected>5</option><option>6</option>
                 </select>
               </label>
-              <label>Nome <input id="name" autocomplete="name" required></label>
+              <label>Nome e cognome <input id="name" name="nome-cognome" autocomplete="name" required></label>
             </div>
-            <label>Email <input id="email" type="email" autocomplete="email" required></label>
-            <label>Messaggio <textarea id="message" rows="3"></textarea></label>
+            <label>Indirizzo email <input id="email" name="email" type="email" autocomplete="email" required></label>
+            <label>Numero di telefono (facoltativo) <input id="phone" name="telefono" type="tel" autocomplete="tel"></label>
+            <label>Messaggio <textarea id="message" name="messaggio" rows="3" required></textarea></label>
             <div class="booking-actions">
-              <p class="note">Il modulo prepara un’email sul tuo dispositivo. L’indirizzo del proprietario è da configurare.</p>
-              <button type="submit" class="button button-navy">Prepara richiesta <span class="arrow up-right" aria-hidden="true"></span></button>
+              <p id="request-privacy" class="note">I dati del modulo vengono trasmessi tramite Netlify Forms per gestire la tua richiesta e risponderti. Il numero di telefono è facoltativo.</p>
+              <button type="submit" class="button button-navy">Invia richiesta <span class="arrow up-right" aria-hidden="true"></span></button>
               <p id="status" class="note form-status" role="status"></p>
             </div>
           </form>
