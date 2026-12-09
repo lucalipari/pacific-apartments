@@ -63,34 +63,39 @@
             <p id="hostex-status" class="note" role="status"></p>
             <noscript><p class="note">Attiva JavaScript per consultare le date su Hostex.</p></noscript>
           </div>
+          <form id="request" class="booking-panel booking-request" aria-labelledby="request-title">
+            <h3 id="request-title">Richiedi informazioni</h3>
+            <div class="form-grid">
+              <label>Arrivo <input id="arrival" type="date" required></label>
+              <label>Partenza <input id="departure" type="date" required></label>
+              <label>Ospiti
+                <select id="guests">
+                  <option>1</option><option>2</option><option>3</option>
+                  <option>4</option><option selected>5</option><option>6</option>
+                </select>
+              </label>
+              <label>Nome <input id="name" autocomplete="name" required></label>
+            </div>
+            <label>Email <input id="email" type="email" autocomplete="email" required></label>
+            <label>Messaggio <textarea id="message" rows="3"></textarea></label>
+            <div class="booking-actions">
+              <p class="note">Il modulo prepara un’email sul tuo dispositivo. L’indirizzo del proprietario è da configurare.</p>
+              <button type="submit" class="button button-navy">Prepara richiesta <span class="arrow up-right" aria-hidden="true"></span></button>
+              <p id="status" class="note form-status" role="status"></p>
+            </div>
+          </form>
           <aside class="booking-panel booking-channels" aria-labelledby="channels-title">
-            <h3 id="channels-title">Canali di prenotazione</h3>
+            <h3 id="channels-title">Portali di prenotazione</h3>
             <ul>
-              <li><a href="https://www.airbnb.it/h/pacific-apartments" target="_blank" rel="noopener">Airbnb <span class="arrow up-right" aria-hidden="true"></span></a></li>
-              <li><span>Booking.com <small>Link da configurare</small></span></li>
-              <li><span>Vrbo <small>Link da configurare</small></span></li>
+              <li><span>Airbnb</span></li>
+              <li><span>Booking.com</span><small>Link da configurare</small></li>
+              <li><span>Vrbo</span><small>Link da configurare</small></li>
             </ul>
+            <div class="booking-actions">
+              <a class="button button-outline" href="https://www.airbnb.it/h/pacific-apartments" target="_blank" rel="noopener">Apri Airbnb <span class="arrow up-right" aria-hidden="true"></span></a>
+            </div>
           </aside>
         </div>
-        <form id="request" class="booking-panel">
-          <h3>Richiedi informazioni</h3>
-          <div class="form-grid">
-            <label>Arrivo <input id="arrival" type="date" required></label>
-            <label>Partenza <input id="departure" type="date" required></label>
-            <label>Ospiti
-              <select id="guests">
-                <option>1</option><option>2</option><option>3</option>
-                <option>4</option><option selected>5</option><option>6</option>
-              </select>
-            </label>
-            <label>Nome <input id="name" autocomplete="name" required></label>
-          </div>
-          <label>Email <input id="email" type="email" autocomplete="email" required></label>
-          <label>Messaggio <textarea id="message" rows="3"></textarea></label>
-          <p class="note">Il modulo prepara un’email sul tuo dispositivo. L’indirizzo del proprietario è da configurare.</p>
-          <button type="submit" class="button button-navy">Prepara richiesta <span class="arrow up-right" aria-hidden="true"></span></button>
-          <p id="status" class="note form-status" role="status"></p>
-        </form>
       </div>
     </section>
 

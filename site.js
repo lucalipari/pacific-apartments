@@ -80,7 +80,7 @@ hostexStatus.textContent = 'Caricamento delle prenotazioni…';
 
 function showHostexUnavailable() {
   clearTimeout(widgetTimeout);
-  hostexStatus.textContent = 'Hostex non è disponibile al momento. Puoi consultare Airbnb o usare il modulo qui sotto.';
+  hostexStatus.textContent = 'Hostex non è disponibile al momento. Puoi consultare Airbnb o usare il modulo di richiesta.';
 }
 
 const widgetTimeout = setTimeout(showHostexUnavailable, 15000);
