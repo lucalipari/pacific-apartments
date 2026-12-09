@@ -133,7 +133,7 @@ em { font-weight: 500; }
 .split-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; }
 
 .booking-section { background: var(--sand-light); }
-.booking-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 1060px; gap: 20px; margin-inline: auto; }
+.booking-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(230px, .39fr); align-items: start; max-width: 1100px; gap: 20px; margin-inline: auto; }
 .booking-panel { background: var(--white); border: 1px solid var(--line); padding: clamp(20px, 3.4vw, 44px); min-width: 0; }
 .booking-panel h3 { margin-bottom: 22px; }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
@@ -156,16 +156,27 @@ textarea { resize: vertical; }
 .note { color: var(--muted); font-size: .82rem; }
 form .note { margin-block: 13px; }
 form .form-status:empty { display: none; }
-.calendar-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 12px; }
-.calendar-controls strong { color: var(--navy); font-family: var(--display); font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1; text-align: center; }
-.calendar-controls strong::first-letter { text-transform: uppercase; }
-.calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: 28px repeat(6, minmax(33px, auto)); gap: 4px; text-align: center; font-variant-numeric: tabular-nums; }
-.calendar > span { display: grid; place-items: center; color: var(--navy); font-size: .82rem; }
-.calendar .weekday { color: var(--muted); font-size: .65rem; font-weight: 700; text-transform: uppercase; }
-.calendar .day { border: 1px solid #e8dfd1; background: var(--ivory); border-radius: 2px; }
-.calendar .today { border-color: #92724c; font-weight: 750; }
-.calendar-note { margin-top: 13px; }
-.booking-links { display: flex; align-items: flex-start; flex-direction: column; gap: 9px; margin-top: 14px; padding-top: 16px; border-top: 1px solid var(--line); }
+.hostex-panel { padding: clamp(14px, 2.7vw, 36px); }
+hostex-booking-widget { display: block; width: 100%; max-width: 100%; }
+#hostex-status:empty { display: none; }
+.booking-channels ul { list-style: none; margin: 0; padding: 0; }
+.booking-channels li { border-top: 1px solid var(--line); }
+.booking-channels li:last-child { border-bottom: 1px solid var(--line); }
+.booking-channels li > * {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  min-height: 53px;
+  padding: 9px 0;
+  color: var(--navy);
+  font-weight: 650;
+}
+.booking-channels li > a { text-decoration: none; }
+.booking-channels li > a:hover { color: var(--bronze); text-decoration: underline; }
+.booking-channels small { color: var(--muted); font-weight: 400; }
+#request { max-width: 740px; margin: 20px auto 0; }
 
 .villa-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(26px, 7vw, 105px); align-items: center; }
 .villa-photo img { width: 100%; aspect-ratio: 5 / 4; height: auto; object-fit: cover; }
@@ -210,6 +221,7 @@ dialog::backdrop { background: #071824df; }
   .site-header nav { gap: 14px; }
 }
 @media (max-width: 790px) {
+  .booking-grid { grid-template-columns: minmax(0, 1fr); }
   .header-inner { flex-wrap: wrap; gap: 0; padding-block: 7px; }
   .site-header nav { flex-basis: 100%; flex-wrap: wrap; }
   .site-header .menu-toggle:not([hidden]) { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 5px 0 5px 10px; border: 0; background: transparent; color: var(--navy); font-size: .85rem; font-weight: 700; }
@@ -230,7 +242,7 @@ dialog::backdrop { background: #071824df; }
   .hero-actions .button { padding-inline: 12px; }
   .hero-media { min-height: 0; aspect-ratio: 4 / 3; }
   .hero-controls { bottom: 10px; right: 10px; }
-  .booking-grid, .villa-grid { grid-template-columns: minmax(0, 1fr); }
+  .villa-grid { grid-template-columns: minmax(0, 1fr); }
   .booking-panel { padding: clamp(15px, 5vw, 28px); }
   .villa-photo { order: 1; }
   .villa-grid h2 br { display: none; }

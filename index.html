@@ -54,43 +54,43 @@
         <div class="section-heading centered">
           <p class="eyebrow">Organizza il soggiorno</p>
           <h2 id="booking-title">Disponibilità e prenotazioni</h2>
-          <p>Invia una richiesta per il tuo soggiorno o consulta l’annuncio Airbnb.</p>
+          <p>Verifica le date su Hostex o consulta i canali di prenotazione.</p>
         </div>
         <div class="booking-grid">
-          <form id="request" class="booking-panel">
-            <h3>Richiedi informazioni</h3>
-            <div class="form-grid">
-              <label>Arrivo <input id="arrival" type="date" required></label>
-              <label>Partenza <input id="departure" type="date" required></label>
-              <label>Ospiti
-                <select id="guests">
-                  <option>1</option><option>2</option><option>3</option>
-                  <option>4</option><option selected>5</option><option>6</option>
-                </select>
-              </label>
-              <label>Nome <input id="name" autocomplete="name" required></label>
-            </div>
-            <label>Email <input id="email" type="email" autocomplete="email" required></label>
-            <label>Messaggio <textarea id="message" rows="3"></textarea></label>
-            <p class="note">Il modulo prepara un’email sul tuo dispositivo. L’indirizzo del proprietario è da configurare.</p>
-            <button type="submit" class="button button-navy">Prepara richiesta <span class="arrow up-right" aria-hidden="true"></span></button>
-            <p id="status" class="note form-status" role="status"></p>
-          </form>
-          <div class="booking-panel calendar-panel">
-            <h3>Calendario indicativo</h3>
-            <div class="calendar-controls">
-              <button id="prev" type="button" class="icon-button" aria-label="Mese precedente"><span class="arrow left" aria-hidden="true"></span></button>
-              <strong id="month" aria-live="polite"></strong>
-              <button id="next" type="button" class="icon-button" aria-label="Mese successivo"><span class="arrow right" aria-hidden="true"></span></button>
-            </div>
-            <div id="calendar" class="calendar"></div>
-            <p class="note calendar-note">Il calendario è illustrativo. Prezzi e disponibilità vanno confermati.</p>
-            <div class="booking-links">
-              <a class="button button-navy" href="https://www.airbnb.it/h/pacific-apartments" target="_blank" rel="noopener">Vai all’annuncio Airbnb <span class="arrow up-right" aria-hidden="true"></span></a>
-              <p class="note">Booking.com e WhatsApp in preparazione.</p>
-            </div>
+          <div class="booking-panel hostex-panel" aria-labelledby="hostex-title">
+            <h3 id="hostex-title">Prenota direttamente</h3>
+            <hostex-booking-widget listing-id="124742" id="eyJob3N0X2lkIjoiMTA1OTU2Iiwid2lkZ2V0X2hvc3QiOiJodHRwczovL3cuaG9zdGV4Ym9va2luZy5zaXRlIn0="></hostex-booking-widget>
+            <p id="hostex-status" class="note" role="status"></p>
+            <noscript><p class="note">Attiva JavaScript per consultare le date su Hostex.</p></noscript>
           </div>
+          <aside class="booking-panel booking-channels" aria-labelledby="channels-title">
+            <h3 id="channels-title">Canali di prenotazione</h3>
+            <ul>
+              <li><a href="https://www.airbnb.it/h/pacific-apartments" target="_blank" rel="noopener">Airbnb <span class="arrow up-right" aria-hidden="true"></span></a></li>
+              <li><span>Booking.com <small>Link da configurare</small></span></li>
+              <li><span>Vrbo <small>Link da configurare</small></span></li>
+            </ul>
+          </aside>
         </div>
+        <form id="request" class="booking-panel">
+          <h3>Richiedi informazioni</h3>
+          <div class="form-grid">
+            <label>Arrivo <input id="arrival" type="date" required></label>
+            <label>Partenza <input id="departure" type="date" required></label>
+            <label>Ospiti
+              <select id="guests">
+                <option>1</option><option>2</option><option>3</option>
+                <option>4</option><option selected>5</option><option>6</option>
+              </select>
+            </label>
+            <label>Nome <input id="name" autocomplete="name" required></label>
+          </div>
+          <label>Email <input id="email" type="email" autocomplete="email" required></label>
+          <label>Messaggio <textarea id="message" rows="3"></textarea></label>
+          <p class="note">Il modulo prepara un’email sul tuo dispositivo. L’indirizzo del proprietario è da configurare.</p>
+          <button type="submit" class="button button-navy">Prepara richiesta <span class="arrow up-right" aria-hidden="true"></span></button>
+          <p id="status" class="note form-status" role="status"></p>
+        </form>
       </div>
     </section>
 

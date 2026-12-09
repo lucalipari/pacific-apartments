@@ -71,52 +71,27 @@ document.querySelector('#hero-prev').addEventListener('click', () => showSlide(c
 document.querySelector('#hero-next').addEventListener('click', () => showSlide(currentSlide + 1));
 dots.forEach((dot, index) => dot.addEventListener('click', () => showSlide(index)));
 
-const calendar = document.querySelector('#calendar');
-const month = document.querySelector('#month');
+const hostexStatus = document.querySelector('#hostex-status');
+const widgetElement = 'hostex-booking-widget';
+const widgetScript = document.createElement('script');
+widgetScript.type = 'module';
+widgetScript.src = 'https://hostex.io/app/assets/js/hostex-widget.js?version=1796827973275';
+hostexStatus.textContent = 'Caricamento delle prenotazioni…';
+
+function showHostexUnavailable() {
+  clearTimeout(widgetTimeout);
+  hostexStatus.textContent = 'Hostex non è disponibile al momento. Puoi consultare Airbnb o usare il modulo qui sotto.';
+}
+
+const widgetTimeout = setTimeout(showHostexUnavailable, 15000);
+widgetScript.addEventListener('error', showHostexUnavailable, { once: true });
+customElements.whenDefined(widgetElement).then(() => {
+  clearTimeout(widgetTimeout);
+  hostexStatus.textContent = '';
+});
+document.head.append(widgetScript);
+
 const today = new Date();
-const visibleMonth = new Date(today.getFullYear(), today.getMonth(), 1);
-const monthFormat = new Intl.DateTimeFormat('it-IT', { month: 'long', year: 'numeric' });
-const shortWeekdays = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'];
-
-function drawCalendar() {
-  const year = visibleMonth.getFullYear();
-  const monthIndex = visibleMonth.getMonth();
-  const offset = (visibleMonth.getDay() + 6) % 7;
-  const dayCount = new Date(year, monthIndex + 1, 0).getDate();
-  const contents = document.createDocumentFragment();
-
-  month.textContent = monthFormat.format(visibleMonth);
-  for (const weekday of shortWeekdays) {
-    const label = document.createElement('span');
-    label.className = 'weekday';
-    label.textContent = weekday;
-    contents.append(label);
-  }
-  for (let blank = 0; blank < offset; blank++) {
-    contents.append(document.createElement('span'));
-  }
-  for (let day = 1; day <= dayCount; day++) {
-    const cell = document.createElement('span');
-    cell.className = 'day';
-    cell.textContent = day;
-    if (day === today.getDate() && monthIndex === today.getMonth() && year === today.getFullYear()) {
-      cell.classList.add('today');
-      cell.setAttribute('aria-current', 'date');
-    }
-    contents.append(cell);
-  }
-  calendar.replaceChildren(contents);
-}
-
-function changeMonth(offset) {
-  visibleMonth.setMonth(visibleMonth.getMonth() + offset);
-  drawCalendar();
-}
-
-document.querySelector('#prev').addEventListener('click', () => changeMonth(-1));
-document.querySelector('#next').addEventListener('click', () => changeMonth(1));
-drawCalendar();
-
 const request = document.querySelector('#request');
 const arrival = document.querySelector('#arrival');
 const departure = document.querySelector('#departure');
