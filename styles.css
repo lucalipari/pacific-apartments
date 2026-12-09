@@ -344,11 +344,19 @@ hostex-booking-widget { display: block; width: 100%; max-width: 100%; }
 .gallery-section { background: var(--navy); color: var(--ivory); }
 .gallery-section h2 { color: var(--ivory); }
 .gallery-section .eyebrow { color: var(--gold); }
-.gallery { display: grid; grid-template-columns: 1.55fr 1fr .85fr; grid-template-rows: repeat(2, clamp(158px, 18vw, 245px)); gap: clamp(8px, 1.3vw, 18px); }
-.photo { display: block; min-width: 0; min-height: 0; overflow: hidden; border-radius: 8px; }
-.photo:first-child { grid-row: span 2; border-radius: 42% 42% 8px 8px / 18% 18% 8px 8px; }
-.photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
-.photo:hover img, .destinations a:hover img { transform: scale(1.045); }
+.gallery { display: grid; gap: clamp(10px, 1.5vw, 20px); }
+.gallery-row { display: grid; gap: inherit; }
+.gallery-feature { grid-template-columns: minmax(0, 2.36fr) minmax(0, 1fr); }
+.gallery-details { grid-template-columns: minmax(0, 1.33fr) minmax(0, .75fr) minmax(0, 1.33fr); }
+.photo { display: block; min-width: 0; overflow: hidden; border-radius: 9px; background: #052d3b; }
+.gallery-feature .photo:first-child { border-radius: 40% 40% 9px 9px / 17% 17% 9px 9px; }
+.gallery-feature .photo { aspect-ratio: .68; }
+.gallery-feature .photo:first-child { aspect-ratio: 1.6; }
+.gallery-details .photo { aspect-ratio: 4 / 3; }
+.gallery-details .photo:nth-child(2) { aspect-ratio: 3 / 4; }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.photo:hover img, .photo:focus-visible img { transform: scale(1.025); }
+.destinations a:hover img { transform: scale(1.045); }
 
 .territory-section { background: var(--ivory); }
 .destinations { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 23px); }
@@ -375,11 +383,26 @@ footer { background: var(--navy); color: var(--ivory); }
 .footer-codes div { display: flex; flex-wrap: wrap; gap: 5px 10px; }
 .footer-codes dt { color: var(--gold); font-weight: 700; }
 .footer-codes dd { overflow-wrap: anywhere; }
-dialog { width: min(90vw, 1080px); max-width: none; max-height: 95dvh; padding: 0; border: 1px solid #aeb8bf; color: var(--ivory); background: var(--navy); }
-dialog::backdrop { background: #071824df; }
-.lightbox-image { display: grid; place-items: center; background: #081b26; }
-.lightbox-image img { width: 100%; height: min(72dvh, 760px); object-fit: contain; }
-.lightbox-controls { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px; }
+#lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(12px, 2vw, 26px) max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  border: 0;
+  color: var(--ivory);
+  background: #081b26;
+}
+#lightbox[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto auto; gap: 8px; }
+#lightbox::backdrop { background: #081b26; }
+body:has(#lightbox[open]) { overflow: hidden; }
+.lightbox-image { display: grid; place-items: center; min-height: 0; }
+.lightbox-image img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.lightbox-caption { text-align: center; font-size: .86rem; }
+.lightbox-controls { display: flex; justify-content: center; align-items: center; gap: clamp(12px, 4vw, 32px); }
 
 @media (max-width: 980px) {
   :root { --header-height: 68px; --booking-overlap: 40px; }
@@ -409,8 +432,11 @@ dialog::backdrop { background: #071824df; }
   .villa-grid h2 br { display: none; }
   .olive-sprig { top: -7px; right: 13px; }
   .split-heading { align-items: start; flex-direction: column; }
-  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto repeat(2, clamp(118px, 33vw, 205px)); }
-  .photo:first-child { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 1.45; }
+  .gallery { grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr); }
+  .gallery-row { display: contents; }
+  .gallery-feature .photo:first-child { grid-column: 1 / -1; aspect-ratio: 1.48; }
+  .gallery-feature .photo:not(:first-child), .gallery-details .photo:nth-child(2) { aspect-ratio: .64; }
+  .gallery-details .photo:not(:nth-child(2)) { aspect-ratio: 1.33; }
   .destinations { grid-template-columns: minmax(0, 1fr); }
   .destinations a { min-height: 225px; }
   .destination-feature a { min-height: 290px; }

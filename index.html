@@ -135,14 +135,28 @@
       <div class="wrap">
         <div class="section-heading split-heading">
           <div><p class="eyebrow">Pacific Apartments</p><h2 id="gallery-title">Galleria fotografica</h2></div>
-          <a class="text-link" id="all-photos" href="IMG_20220830_105226418.jpg">Vedi tutte le foto <span class="arrow up-right" aria-hidden="true"></span></a>
+          <a class="text-link" id="all-photos" href="images/gallery/villa-esterno-1600.webp">Vedi tutte le foto <span class="arrow up-right" aria-hidden="true"></span></a>
         </div>
         <div class="gallery">
-          <a class="photo" href="IMG_20220830_105226418.jpg" data-photo aria-label="Ingrandisci fotografia 1"><img src="images/villa-esterno-480.webp" alt="Vista della villa" width="4160" height="3120" loading="lazy"></a>
-          <a class="photo" href="IMG-20230527-WA0007.jpg" data-photo aria-label="Ingrandisci fotografia 2"><img src="images/villa-terrazza-480.webp" alt="Pacific Apartments, fotografia 2" width="900" height="1600" loading="lazy"></a>
-          <a class="photo" href="IMG_20230527_172223930.jpg" data-photo aria-label="Ingrandisci fotografia 3"><img src="images/villa-interno-480.webp" alt="Pacific Apartments, fotografia 3" width="4160" height="3120" loading="lazy"></a>
-          <a class="photo" href="IMG_20230527_172612894.jpg" data-photo aria-label="Ingrandisci fotografia 4"><img src="images/villa-portico-480.webp" alt="Pacific Apartments, fotografia 4" width="3120" height="4160" loading="lazy"></a>
-          <a class="photo" href="IMG_20230708_165055153.jpg" data-photo aria-label="Ingrandisci fotografia 5"><img src="images/villa-soggiorno-480.webp" alt="Pacific Apartments, fotografia 5" width="4160" height="3120" loading="lazy"></a>
+          <div class="gallery-row gallery-feature">
+            <a class="photo" href="images/gallery/villa-esterno-1600.webp" data-photo aria-label="Ingrandisci: Vista della villa">
+              <img src="images/villa-esterno-480.webp" srcset="images/villa-esterno-480.webp 480w, images/gallery/villa-esterno-1600.webp 1600w" sizes="(max-width: 650px) 90vw, 65vw" alt="Vista della villa" width="480" height="360" loading="lazy">
+            </a>
+            <a class="photo" href="images/gallery/villa-terrazza-1600.webp" data-photo aria-label="Ingrandisci: Tavolo in veranda">
+              <img src="images/villa-terrazza-480.webp" srcset="images/villa-terrazza-480.webp 480w, images/gallery/villa-terrazza-1600.webp 900w" sizes="(max-width: 650px) 60vw, 30vw" alt="Tavolo in veranda" width="480" height="853" loading="lazy">
+            </a>
+          </div>
+          <div class="gallery-row gallery-details">
+            <a class="photo" href="images/gallery/villa-interno-1600.webp" data-photo aria-label="Ingrandisci: Interno della villa">
+              <img src="images/villa-interno-480.webp" srcset="images/villa-interno-480.webp 480w, images/gallery/villa-interno-1600.webp 1600w" sizes="(max-width: 650px) 60vw, 30vw" alt="Interno della villa" width="480" height="360" loading="lazy">
+            </a>
+            <a class="photo" href="images/gallery/villa-portico-1600.webp" data-photo aria-label="Ingrandisci: Portico">
+              <img src="images/villa-portico-480.webp" srcset="images/villa-portico-480.webp 480w, images/gallery/villa-portico-1600.webp 1200w" sizes="(max-width: 650px) 60vw, 30vw" alt="Portico" width="480" height="640" loading="lazy">
+            </a>
+            <a class="photo" href="images/gallery/villa-soggiorno-1600.webp" data-photo aria-label="Ingrandisci: Veranda con sdraio">
+              <img src="images/villa-soggiorno-480.webp" srcset="images/villa-soggiorno-480.webp 480w, images/gallery/villa-soggiorno-1600.webp 1600w" sizes="(max-width: 650px) 60vw, 30vw" alt="Veranda con sdraio" width="480" height="360" loading="lazy">
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -204,6 +218,7 @@
 
   <dialog id="lightbox" aria-label="Galleria fotografica">
     <div class="lightbox-image"><img id="large-photo" alt=""></div>
+    <p id="photo-caption" class="lightbox-caption" aria-live="polite"></p>
     <div class="lightbox-controls">
       <button id="photo-prev" type="button" class="icon-button" aria-label="Fotografia precedente"><span class="arrow left" aria-hidden="true"></span></button>
       <button id="photo-close" type="button" class="button button-sand">Chiudi</button>
