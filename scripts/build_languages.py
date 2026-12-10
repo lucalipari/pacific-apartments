@@ -6,6 +6,8 @@ import re
 from html import escape, unescape
 from pathlib import Path
 
+from seo_metadata import social_and_schema, write_sitemap
+
 ROOT = Path(__file__).resolve().parents[1]
 LANGUAGES = {
     "it": ("Italiano", "🇮🇹"),
@@ -64,11 +66,17 @@ def language_path(language):
     return "" if language == "it" else f"{language}/"
 
 
-def seo_tags(language):
-    tags = [f'<link rel="canonical" href="{SITE}/{language_path(language)}">']
-    for code in (*LANGUAGES, "x-default"):
-        path = language_path("it" if code == "x-default" else code)
-        tags.append(f'<link rel="alternate" hreflang="{code}" href="{SITE}/{path}">')
+def localized_urls():
+    urls = {code: f"{SITE}/{language_path(code)}" for code in LANGUAGES}
+    return {**urls, "x-default": urls["it"]}
+
+
+def seo_tags(language, html):
+    urls = localized_urls()
+    tags = [f'<link rel="canonical" href="{urls[language]}">']
+    for code, url in urls.items():
+        tags.append(f'<link rel="alternate" hreflang="{code}" href="{url}">')
+    tags.append(social_and_schema(html, language, urls[language], SITE))
     return "\n  ".join(tags)
 
 
@@ -146,7 +154,7 @@ def main():
         html = localize_html(template, language, translations)
         messages = {key: translations[value][language] for key, value in MESSAGES.items()}
         localized_head = (
-            '  <!-- localized head -->\n  ' + seo_tags(language) +
+            '  <!-- localized head -->\n  ' + seo_tags(language, html) +
             '\n  <script type="application/json" id="site-messages">\n    ' +
             json.dumps(messages, ensure_ascii=False).replace("<", "\\u003c") +
             '\n  </script>\n  <!-- /localized head -->\n'
@@ -160,3 +168,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    write_sitemap(ROOT / "sitemap.xml", localized_urls())
