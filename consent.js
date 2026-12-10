@@ -8,12 +8,28 @@
   const hostexMount = document.querySelector('#hostex-mount');
   const mapsMount = document.querySelector('#maps-mount');
   let active = off;
+  let expiryTimer;
+
+  function expiresInSixMonths() {
+    const date = new Date();
+    const day = date.getUTCDate();
+    date.setUTCDate(1);
+    date.setUTCMonth(date.getUTCMonth() + 6);
+    const lastDay = new Date(date);
+    lastDay.setUTCMonth(lastDay.getUTCMonth() + 1, 0);
+    date.setUTCDate(Math.min(day, lastDay.getUTCDate()));
+    return date.getTime();
+  }
 
   function readChoice() {
     try {
       const choice = JSON.parse(localStorage.getItem(key));
-      return choice?.version === version &&
-        typeof choice.hostex === 'boolean' && typeof choice.maps === 'boolean' ? choice : null;
+      const valid = choice?.version === version &&
+        typeof choice.hostex === 'boolean' && typeof choice.maps === 'boolean' &&
+        Number.isFinite(choice.expiresAt) && choice.expiresAt > Date.now();
+      if (valid) return choice;
+      if (choice) localStorage.removeItem(key);
+      return null;
     } catch {
       return null;
     }
@@ -46,6 +62,8 @@
     const next = choice || off;
     const previous = active;
     active = next;
+    clearTimeout(expiryTimer);
+    if (choice) scheduleExpiry();
     if (previous.hostex && !next.hostex && hostexMount) {
       // Reload to stop the vendor script and remove any widget it may have mounted.
       location.reload();
@@ -62,14 +80,24 @@
     }
   }
 
+  function scheduleExpiry() {
+    const remaining = active.expiresAt - Date.now();
+    // Browsers cap setTimeout delays at a signed 32-bit integer.
+    expiryTimer = setTimeout(() => {
+      if (active.expiresAt <= Date.now()) restoreChoice();
+      else scheduleExpiry();
+    }, Math.min(Math.max(0, remaining), 2147483647));
+  }
+
   function save(choice) {
+    const record = { ...choice, version, expiresAt: expiresInSixMonths() };
     try {
-      localStorage.setItem(key, JSON.stringify({ ...choice, version }));
+      localStorage.setItem(key, JSON.stringify(record));
     } catch {
       // Keep the choice for this page when browser storage is disabled.
     }
     dialog.close();
-    render(choice);
+    render(record);
   }
 
   for (const button of document.querySelectorAll('[data-cookie-preferences]')) {
@@ -97,6 +125,9 @@
   });
   window.addEventListener('pageshow', event => {
     if (event.persisted) restoreChoice();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && active.expiresAt <= Date.now()) restoreChoice();
   });
   restoreChoice();
 })();
