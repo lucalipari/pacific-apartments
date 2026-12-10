@@ -15,19 +15,19 @@
     <p class="note">Entwurf, der vor der Veröffentlichung zu ergänzen und zu genehmigen ist.</p>
 
     <h2>Browserspeicher</h2>
-    <p>Der Website-Code setzt keine eigenen Cookies und enthält keine Analyse- oder Werbewerkzeuge. Er speichert die manuell ausgewählte Sprache und die Auswahl zu externen Diensten lokal.</p>
-    <p>Ihre Auswahl zu externen Diensten einschließlich einer Ablehnung gilt sechs Monate ab Speicherung. Danach wird der Banner erneut angezeigt und optionale Dienste bleiben bis zu einer neuen Auswahl gesperrt. Fehlen die Einstellungen im Browser, etwa weil Sie sie gelöscht haben, kann der Banner früher erscheinen.</p>
+    <p>Der Website-Code setzt keine eigenen Cookies und enthält keine Analyse- oder Werbewerkzeuge. Er speichert die manuell ausgewählte Sprache und die Auswahl zur eingebetteten Karte lokal.</p>
+    <p>Ihre Auswahl zur Karte einschließlich einer Ablehnung gilt sechs Monate ab Speicherung. Danach wird der Banner erneut angezeigt und die Karte bleibt bis zu einer neuen Auswahl gesperrt. Fehlen die Einstellungen im Browser, etwa weil Sie sie gelöscht haben, kann der Banner früher erscheinen.</p>
     <p>Ihre Spracheinstellung bleibt gespeichert, bis Sie sie in den Browsereinstellungen löschen.</p>
 
     <ul>
       <li><code>pacific-preferred-language</code> <span>Manuell ausgewählte Sprache.</span></li>
-      <li><code>pacific-cookie-preferences</code> <span>Auswahl für Hostex und Google Maps sowie Version des Einwilligungsmechanismus.</span></li>
+      <li><code>pacific-cookie-preferences</code> <span>Auswahl zur Google-Karte, Version des Einwilligungsmechanismus und Ablaufdatum.</span></li>
     </ul>
 
     <h2>Externe Dienste und Ihre Auswahl</h2>
-    <p>Hostex und die eingebettete Google-Karte bleiben bis zur Zustimmung zum jeweiligen Dienst gesperrt. Danach können Anbieter eigene Cookies oder ähnliche Technologien verwenden. Namen, Zwecke und Laufzeiten dieser Technologien sowie möglicher Hosting-Cookies sind vor Abschluss dieser Richtlinie im Live-Betrieb zu prüfen.</p>
+    <p>Hostex wird unabhängig von der Auswahl im Banner geladen. Die Google-Karte wird nur mit Einwilligung geladen. Anbieter können beim Laden ihrer Dienste Cookies oder ähnliche Technologien verwenden. Namen, Zwecke und Laufzeiten, auch möglicher Hosting-Cookies, sind noch zu prüfen. Nicht überprüfte Hostex-Cookies werden in diesem Entwurf nicht als notwendig eingestuft.</p>
     <p>Links zu Airbnb, Booking.com, Vrbo, WhatsApp und Google Maps öffnen externe Dienste. Für deren Verarbeitung gelten nach dem Öffnen die jeweiligen Datenschutzhinweise.</p>
-    <p>Sie können optionale Dienste ablehnen, akzeptieren oder einzeln auswählen. Ändern oder widerrufen Sie Ihre Auswahl in der Fußzeile. Danach werden die Dienste nicht mehr geladen. Bereits möglicherweise von Anbietern gespeicherte Daten können Sie in den Browsereinstellungen löschen.</p>
+    <p>Sie können Ihre Kartenwahl in der Fußzeile ändern oder widerrufen. Der Widerruf entfernt die eingebettete Karte und verhindert weitere Ladevorgänge. Bereits möglicherweise von Anbietern gespeicherte Daten können Sie in den Browsereinstellungen löschen.</p>
     <h2>Rechtsquellen</h2>
     <ul>
       <li><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">Verordnung (EU) 2016/679 (DSGVO)</a></li>
@@ -45,9 +45,9 @@
   <section id="cookie-banner" class="cookie-banner" aria-labelledby="cookie-title" hidden>
     <div>
       <h2 id="cookie-title">Cookies und externe Dienste</h2>
-      <p>Diese Website merkt sich Ihre Auswahl. Der Hostex-Kalender und die Google-Karte sind optional und werden nur mit Ihrer Erlaubnis geladen. <a href="cookies.html">Cookie-Richtlinie</a></p>
+      <p>Sie können entscheiden, ob die eingebettete Google-Karte geladen wird. Kalender und Buchungsoptionen bleiben verfügbar. <a href="cookies.html">Cookie-Richtlinie</a></p>
     </div>
-    <button type="button" class="cookie-close" data-cookie-reject aria-label="Schließen und optionale Dienste ablehnen">×</button>
+    <button type="button" class="cookie-close" data-cookie-reject aria-label="Schließen und Karte deaktiviert lassen">×</button>
     <div class="cookie-actions">
       <button type="button" class="button button-outline" data-cookie-reject>Alle ablehnen</button>
       <button type="button" class="button button-outline" data-cookie-preferences>Anpassen</button>
@@ -56,9 +56,8 @@
   </section>
   <dialog id="cookie-dialog" class="cookie-dialog" aria-labelledby="cookie-dialog-title">
     <h2 id="cookie-dialog-title">Cookie-Einstellungen</h2>
-    <p>Sie können auswählen, welche externen Dienste Sie aktivieren. Ändern Sie Ihre Auswahl jederzeit in der Fußzeile. <a href="cookies.html">Cookie-Richtlinie</a></p>
+    <p>Sie können die Google-Karte jederzeit in der Fußzeile aktivieren oder deaktivieren. <a href="cookies.html">Cookie-Richtlinie</a></p>
     <form method="dialog" id="cookie-options">
-      <label><input type="checkbox" name="hostex"><span><strong>Hostex-Kalender</strong><small>Zeigt Verfügbarkeit und Optionen zur Direktbuchung.</small></span></label>
       <label><input type="checkbox" name="maps"><span><strong>Google-Karte</strong><small>Zeigt die interaktive Karte auf der Website.</small></span></label>
       <div class="cookie-actions">
         <button type="button" class="button button-outline" data-cookie-reject>Alle ablehnen</button>

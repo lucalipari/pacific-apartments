@@ -560,7 +560,6 @@ body:has(#lightbox[open]) { overflow: hidden; }
 .booking-request .newsletter-option { display: flex; align-items: start; gap: .6rem; font-weight: 400; }
 .booking-request .newsletter-option input, #cookie-options input { width: 1.05rem; height: 1.05rem; min-height: 0; flex: none; margin: .2rem 0 0; accent-color: var(--navy); }
 .map-placeholder { display: grid; justify-items: center; align-content: center; min-height: 200px; gap: .75rem; padding: 18px; border: 1px solid var(--sand); border-radius: 12px; background: var(--ivory); text-align: center; }
-.hostex-panel [data-cookie-preferences] { align-self: start; margin-top: .75rem; }
 
 .cookie-banner, .cookie-dialog { border: 1px solid var(--sand); border-radius: 16px; background: var(--ivory); color: var(--navy); box-shadow: 0 12px 40px #073b4c29; }
 .cookie-banner { position: fixed; z-index: 20; inset: auto max(12px, calc((100% - 1060px) / 2)) max(12px, env(safe-area-inset-bottom)); display: grid; gap: 12px; padding: 16px 42px 16px 18px; }

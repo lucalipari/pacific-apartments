@@ -15,19 +15,19 @@
     <p class="note">Concept dat vóór publicatie moet worden aangevuld en goedgekeurd.</p>
 
     <h2>Browseropslag</h2>
-    <p>De sitecode plaatst geen eigen cookies en bevat geen analyse- of advertentietools. De lokale browseropslag onthoudt je handmatige taalkeuze en je keuze over externe diensten.</p>
-    <p>Je keuze over externe diensten, ook een weigering, geldt zes maanden vanaf registratie. Daarna verschijnt de banner opnieuw en blijven optionele diensten geblokkeerd totdat je opnieuw kiest. Als je browser de voorkeur niet meer heeft, bijvoorbeeld doordat je die hebt verwijderd, kan de banner eerder verschijnen.</p>
+    <p>De sitecode plaatst geen eigen cookies en bevat geen analyse- of advertentietools. De lokale browseropslag onthoudt je handmatige taalkeuze en je keuze over de ingesloten kaart.</p>
+    <p>Je keuze over de kaart, ook een weigering, geldt zes maanden vanaf registratie. Daarna verschijnt de banner opnieuw en blijft de kaart geblokkeerd totdat je opnieuw kiest. Als je browser de voorkeur niet meer heeft, bijvoorbeeld doordat je die hebt verwijderd, kan de banner eerder verschijnen.</p>
     <p>Je taalvoorkeur blijft bewaard totdat je die verwijdert via de browserinstellingen.</p>
 
     <ul>
       <li><code>pacific-preferred-language</code> <span>Handmatig gekozen taal.</span></li>
-      <li><code>pacific-cookie-preferences</code> <span>Keuze voor Hostex en Google Maps en versie van het toestemmingsmechanisme.</span></li>
+      <li><code>pacific-cookie-preferences</code> <span>Keuze voor de Google-kaart, versie van het toestemmingsmechanisme en vervaldatum.</span></li>
     </ul>
 
     <h2>Externe diensten en keuzes</h2>
-    <p>Hostex en de ingesloten Google-kaart blijven geblokkeerd totdat je per dienst toestemming geeft. Aanbieders kunnen daarna eigen cookies of vergelijkbare technieken gebruiken. Namen, doeleinden en looptijden daarvan en van eventuele hostingcookies moeten in productie worden gecontroleerd voordat dit beleid definitief wordt.</p>
+    <p>Hostex laadt ongeacht je keuze in de banner. De Google-kaart laadt alleen met toestemming. Aanbieders kunnen cookies of vergelijkbare technieken gebruiken als hun diensten laden. De feitelijke namen, doeleinden en looptijden, ook van mogelijke hostingcookies, moeten nog worden gecontroleerd. Niet-geverifieerde Hostex-cookies worden in dit concept niet als noodzakelijk aangemerkt.</p>
     <p>Links naar Airbnb, Booking.com, Vrbo, WhatsApp en Google Maps openen externe diensten. Voor verwerking na het openen gelden hun eigen privacyverklaringen.</p>
-    <p>Je kunt optionele diensten weigeren, accepteren of afzonderlijk kiezen. Wijzig of trek je keuze in via de voettekst. Na intrekking laden de diensten niet meer. Verwijder gegevens die aanbieders mogelijk eerder hebben opgeslagen via je browserinstellingen.</p>
+    <p>Je kunt je keuze over de kaart wijzigen of intrekken via de voettekst. Na intrekking wordt de ingesloten kaart verwijderd en laadt deze niet opnieuw. Verwijder gegevens die aanbieders mogelijk eerder hebben opgeslagen via je browserinstellingen.</p>
     <h2>Wettelijke bronnen</h2>
     <ul>
       <li><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">Verordening (EU) 2016/679 (AVG)</a></li>
@@ -45,9 +45,9 @@
   <section id="cookie-banner" class="cookie-banner" aria-labelledby="cookie-title" hidden>
     <div>
       <h2 id="cookie-title">Cookies en externe diensten</h2>
-      <p>De site onthoudt je keuzes. De Hostex-kalender en Google-kaart zijn optioneel en laden alleen als je toestemming geeft. <a href="cookies.html">Cookiebeleid</a></p>
+      <p>Je kunt kiezen of je de ingesloten Google-kaart wilt laden. De kalender en boekingsopties blijven beschikbaar. <a href="cookies.html">Cookiebeleid</a></p>
     </div>
-    <button type="button" class="cookie-close" data-cookie-reject aria-label="Sluiten en optionele diensten weigeren">×</button>
+    <button type="button" class="cookie-close" data-cookie-reject aria-label="Sluiten en de kaart uit laten">×</button>
     <div class="cookie-actions">
       <button type="button" class="button button-outline" data-cookie-reject>Alles weigeren</button>
       <button type="button" class="button button-outline" data-cookie-preferences>Aanpassen</button>
@@ -56,9 +56,8 @@
   </section>
   <dialog id="cookie-dialog" class="cookie-dialog" aria-labelledby="cookie-dialog-title">
     <h2 id="cookie-dialog-title">Cookievoorkeuren</h2>
-    <p>Kies welke externe diensten je wilt inschakelen. Je kunt je keuze altijd wijzigen via de voettekst. <a href="cookies.html">Cookiebeleid</a></p>
+    <p>Je kunt de Google-kaart altijd aan- of uitzetten via de voettekst. <a href="cookies.html">Cookiebeleid</a></p>
     <form method="dialog" id="cookie-options">
-      <label><input type="checkbox" name="hostex"><span><strong>Hostex-kalender</strong><small>Toont beschikbaarheid en mogelijkheden om rechtstreeks te boeken.</small></span></label>
       <label><input type="checkbox" name="maps"><span><strong>Google-kaart</strong><small>Toont de interactieve kaart op de site.</small></span></label>
       <div class="cookie-actions">
         <button type="button" class="button button-outline" data-cookie-reject>Alles weigeren</button>

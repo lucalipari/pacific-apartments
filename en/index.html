@@ -142,10 +142,7 @@
         <div class="booking-grid">
           <div class="booking-panel hostex-panel" aria-labelledby="hostex-title">
             <h3 id="hostex-title">Book direct</h3>
-            <template id="hostex-template"><hostex-booking-widget listing-id="124742" id="eyJob3N0X2lkIjoiMTA1OTU2Iiwid2lkZ2V0X2hvc3QiOiJodHRwczovL3cuaG9zdGV4Ym9va2luZy5zaXRlIn0="></hostex-booking-widget></template>
-            <div id="hostex-mount"></div>
-            <p class="note" data-service-placeholder="hostex">To use the embedded calendar, enable Hostex in your cookie preferences.</p>
-            <button type="button" class="button button-outline" data-service-placeholder="hostex" data-cookie-preferences hidden>Cookie preferences</button>
+            <hostex-booking-widget listing-id="124742" id="eyJob3N0X2lkIjoiMTA1OTU2Iiwid2lkZ2V0X2hvc3QiOiJodHRwczovL3cuaG9zdGV4Ym9va2luZy5zaXRlIn0="></hostex-booking-widget>
             <p id="hostex-status" class="note" role="status"></p>
             <noscript><p class="note">Enable JavaScript to check dates on Hostex.</p></noscript>
           </div>
@@ -334,9 +331,9 @@
   <section id="cookie-banner" class="cookie-banner" aria-labelledby="cookie-title" hidden>
     <div>
       <h2 id="cookie-title">Cookies and external services</h2>
-      <p>This site remembers your choices. The Hostex calendar and Google map are optional and load only if you allow them. <a href="cookies.html">Cookie Policy</a></p>
+      <p>Choose whether to load the embedded Google map. The calendar and booking options remain available. <a href="cookies.html">Cookie Policy</a></p>
     </div>
-    <button type="button" class="cookie-close" data-cookie-reject aria-label="Close and reject optional services">×</button>
+    <button type="button" class="cookie-close" data-cookie-reject aria-label="Close and leave the map disabled">×</button>
     <div class="cookie-actions">
       <button type="button" class="button button-outline" data-cookie-reject>Reject all</button>
       <button type="button" class="button button-outline" data-cookie-preferences>Customise</button>
@@ -345,9 +342,8 @@
   </section>
   <dialog id="cookie-dialog" class="cookie-dialog" aria-labelledby="cookie-dialog-title">
     <h2 id="cookie-dialog-title">Cookie preferences</h2>
-    <p>Choose which external services to enable. You can change your choice at any time from the footer. <a href="cookies.html">Cookie Policy</a></p>
+    <p>You can enable or disable the Google map at any time from the footer. <a href="cookies.html">Cookie Policy</a></p>
     <form method="dialog" id="cookie-options">
-      <label><input type="checkbox" name="hostex"><span><strong>Hostex calendar</strong><small>Shows availability and direct booking options.</small></span></label>
       <label><input type="checkbox" name="maps"><span><strong>Google map</strong><small>Shows an interactive map on the site.</small></span></label>
       <div class="cookie-actions">
         <button type="button" class="button button-outline" data-cookie-reject>Reject all</button>

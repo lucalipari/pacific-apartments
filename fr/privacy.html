@@ -26,7 +26,7 @@
     <p>La newsletter est facultative et distincte de la demande. La case est décochée par défaut. Le site enregistre le choix avec le formulaire si elle est cochée, sans envoi automatique de newsletter. Vous pouvez retirer votre consentement en écrivant au responsable.</p>
 
     <h2>Prestataires, réservations et paiements</h2>
-    <p>Hostex et Google Maps sont des contenus intégrés facultatifs. Si vous les activez, votre navigateur se connecte aux prestataires concernés. Les réservations et paiements éventuels s’effectuent dans leurs parcours. Stripe et PayPal ne sont pas intégrés directement au code du site.</p>
+    <p>Le calendrier Hostex se charge à l’ouverture du site et reste disponible quel que soit votre choix pour la carte. Votre navigateur se connecte à Hostex pour afficher les disponibilités, les tarifs et les options de réservation. La carte Google intégrée se charge uniquement si vous l’autorisez.</p>
     <p>Stripe et PayPal sont configurés comme services de paiement via Hostex. Le paiement a lieu dans le parcours de réservation Hostex. Le formulaire de renseignements du site ne demande aucune donnée de paiement.</p>
     <p>Les liens vers Airbnb, Booking.com, Vrbo, WhatsApp et Google Maps ouvrent des services externes. Leurs propres politiques s’appliquent aux traitements après l’ouverture.</p>
 
@@ -73,9 +73,9 @@
   <section id="cookie-banner" class="cookie-banner" aria-labelledby="cookie-title" hidden>
     <div>
       <h2 id="cookie-title">Cookies et services externes</h2>
-      <p>Le site mémorise vos choix. Le calendrier Hostex et la carte Google sont facultatifs et ne se chargent que si vous les autorisez. <a href="cookies.html">Politique relative aux cookies</a></p>
+      <p>Vous pouvez choisir de charger ou non la carte Google intégrée. Le calendrier et les réservations restent disponibles. <a href="cookies.html">Politique relative aux cookies</a></p>
     </div>
-    <button type="button" class="cookie-close" data-cookie-reject aria-label="Fermer et refuser les services facultatifs">×</button>
+    <button type="button" class="cookie-close" data-cookie-reject aria-label="Fermer et laisser la carte désactivée">×</button>
     <div class="cookie-actions">
       <button type="button" class="button button-outline" data-cookie-reject>Tout refuser</button>
       <button type="button" class="button button-outline" data-cookie-preferences>Personnaliser</button>
@@ -84,9 +84,8 @@
   </section>
   <dialog id="cookie-dialog" class="cookie-dialog" aria-labelledby="cookie-dialog-title">
     <h2 id="cookie-dialog-title">Préférences de cookies</h2>
-    <p>Choisissez les services externes à activer. Vous pouvez modifier votre choix à tout moment en bas de page. <a href="cookies.html">Politique relative aux cookies</a></p>
+    <p>Vous pouvez activer ou désactiver la carte Google à tout moment en bas de page. <a href="cookies.html">Politique relative aux cookies</a></p>
     <form method="dialog" id="cookie-options">
-      <label><input type="checkbox" name="hostex"><span><strong>Calendrier Hostex</strong><small>Affiche les disponibilités et les options de réservation directe.</small></span></label>
       <label><input type="checkbox" name="maps"><span><strong>Carte Google</strong><small>Affiche la carte interactive sur le site.</small></span></label>
       <div class="cookie-actions">
         <button type="button" class="button button-outline" data-cookie-reject>Tout refuser</button>

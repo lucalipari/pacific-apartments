@@ -26,7 +26,7 @@
     <p>De nieuwsbrief is optioneel en staat los van je aanvraag. Het vakje is standaard niet aangevinkt. Als je het aanvinkt, registreert het formulier je keuze. De site verstuurt geen nieuwsbrieven automatisch. Je kunt je toestemming intrekken door de verantwoordelijke te schrijven.</p>
 
     <h2>Dienstverleners, boekingen en betalingen</h2>
-    <p>Hostex en Google Maps zijn optionele ingesloten diensten. Na activering maakt je browser verbinding met de betreffende aanbieder. Boekingen en eventuele betalingen lopen via de aanbieders. Stripe en PayPal zijn niet rechtstreeks in de code opgenomen.</p>
+    <p>De Hostex-kalender laadt zodra je de website opent, ongeacht je keuze voor de kaart. Je browser maakt verbinding met Hostex om beschikbaarheid, prijzen en boekingsopties te tonen. De ingesloten Google-kaart laadt alleen als je toestemming geeft.</p>
     <p>Stripe en PayPal zijn ingesteld als betaaldiensten via Hostex. Je betaalt binnen het boekingsproces van Hostex. Het aanvraagformulier op de website vraagt geen betaalgegevens.</p>
     <p>Links naar Airbnb, Booking.com, Vrbo, WhatsApp en Google Maps openen externe diensten. Voor verwerking na het openen gelden hun eigen privacyverklaringen.</p>
 
@@ -73,9 +73,9 @@
   <section id="cookie-banner" class="cookie-banner" aria-labelledby="cookie-title" hidden>
     <div>
       <h2 id="cookie-title">Cookies en externe diensten</h2>
-      <p>De site onthoudt je keuzes. De Hostex-kalender en Google-kaart zijn optioneel en laden alleen als je toestemming geeft. <a href="cookies.html">Cookiebeleid</a></p>
+      <p>Je kunt kiezen of je de ingesloten Google-kaart wilt laden. De kalender en boekingsopties blijven beschikbaar. <a href="cookies.html">Cookiebeleid</a></p>
     </div>
-    <button type="button" class="cookie-close" data-cookie-reject aria-label="Sluiten en optionele diensten weigeren">×</button>
+    <button type="button" class="cookie-close" data-cookie-reject aria-label="Sluiten en de kaart uit laten">×</button>
     <div class="cookie-actions">
       <button type="button" class="button button-outline" data-cookie-reject>Alles weigeren</button>
       <button type="button" class="button button-outline" data-cookie-preferences>Aanpassen</button>
@@ -84,9 +84,8 @@
   </section>
   <dialog id="cookie-dialog" class="cookie-dialog" aria-labelledby="cookie-dialog-title">
     <h2 id="cookie-dialog-title">Cookievoorkeuren</h2>
-    <p>Kies welke externe diensten je wilt inschakelen. Je kunt je keuze altijd wijzigen via de voettekst. <a href="cookies.html">Cookiebeleid</a></p>
+    <p>Je kunt de Google-kaart altijd aan- of uitzetten via de voettekst. <a href="cookies.html">Cookiebeleid</a></p>
     <form method="dialog" id="cookie-options">
-      <label><input type="checkbox" name="hostex"><span><strong>Hostex-kalender</strong><small>Toont beschikbaarheid en mogelijkheden om rechtstreeks te boeken.</small></span></label>
       <label><input type="checkbox" name="maps"><span><strong>Google-kaart</strong><small>Toont de interactieve kaart op de site.</small></span></label>
       <div class="cookie-actions">
         <button type="button" class="button button-outline" data-cookie-reject>Alles weigeren</button>

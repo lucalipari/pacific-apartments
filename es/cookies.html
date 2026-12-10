@@ -15,19 +15,19 @@
     <p class="note">Borrador pendiente de completar y aprobar antes de su publicación.</p>
 
     <h2>Almacenamiento del navegador</h2>
-    <p>El código del sitio no instala cookies propias ni incluye herramientas de analítica o publicidad. Usa el almacenamiento local para recordar el idioma elegido manualmente y la elección sobre servicios externos.</p>
-    <p>Tu elección sobre los servicios externos, incluido el rechazo, dura seis meses desde su registro. Al vencer, el aviso vuelve a aparecer y los servicios opcionales se mantienen bloqueados hasta una nueva elección. Si faltan las preferencias en el navegador, por ejemplo tras borrarlas, el aviso puede aparecer antes.</p>
+    <p>El código del sitio no instala cookies propias ni incluye herramientas de analítica o publicidad. Usa el almacenamiento local para recordar el idioma elegido manualmente y la elección sobre el mapa integrado.</p>
+    <p>Tu elección sobre el mapa, incluido el rechazo, dura seis meses desde su registro. Al vencer, el aviso vuelve a aparecer y el mapa permanece bloqueado hasta una nueva elección. Si faltan las preferencias en el navegador, por ejemplo tras borrarlas, el aviso puede aparecer antes.</p>
     <p>La preferencia de idioma se conserva hasta que la elimines en la configuración del navegador.</p>
 
     <ul>
       <li><code>pacific-preferred-language</code> <span>Idioma seleccionado manualmente.</span></li>
-      <li><code>pacific-cookie-preferences</code> <span>Elección para Hostex y Google Maps y versión del mecanismo de consentimiento.</span></li>
+      <li><code>pacific-cookie-preferences</code> <span>Elección para el mapa de Google, versión del mecanismo de consentimiento y fecha de vencimiento.</span></li>
     </ul>
 
     <h2>Servicios externos y gestión de preferencias</h2>
-    <p>Hostex y el mapa integrado de Google permanecen bloqueados hasta que autorizas cada servicio. Al activarlos, sus proveedores pueden usar cookies propias o tecnologías similares. Antes de cerrar esta política se deben verificar en producción sus nombres, finalidades y duraciones, así como las posibles cookies del alojamiento.</p>
+    <p>Hostex se carga con independencia de la elección en el aviso. El mapa de Google solo se carga con el consentimiento. Los proveedores pueden usar cookies o tecnologías similares al cargar sus servicios. Los nombres, finalidades y duraciones reales, también de posibles cookies del alojamiento, están pendientes de verificación. Este borrador no clasifica como necesarias las cookies de Hostex no verificadas.</p>
     <p>Los enlaces a Airbnb, Booking.com, Vrbo, WhatsApp y Google Maps abren servicios externos. Sus propias políticas se aplican al tratamiento tras abrirlos.</p>
-    <p>Puedes rechazar, aceptar o seleccionar los servicios opcionales. Cambia o retira tu elección desde el pie de página. La retirada impide nuevas cargas en el sitio. Usa la configuración del navegador para borrar datos que los proveedores ya hayan guardado.</p>
+    <p>Puedes cambiar o retirar tu elección sobre el mapa desde el pie de página. La retirada elimina el mapa integrado e impide nuevas cargas. Usa la configuración del navegador para borrar datos que los proveedores ya hayan guardado.</p>
     <h2>Referencias legales</h2>
     <ul>
       <li><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">Reglamento (UE) 2016/679 (RGPD)</a></li>
@@ -45,9 +45,9 @@
   <section id="cookie-banner" class="cookie-banner" aria-labelledby="cookie-title" hidden>
     <div>
       <h2 id="cookie-title">Cookies y servicios externos</h2>
-      <p>El sitio recuerda tus preferencias. El calendario de Hostex y el mapa de Google son opcionales y solo se cargan si los autorizas. <a href="cookies.html">Política de cookies</a></p>
+      <p>Puedes elegir si se carga el mapa integrado de Google. El calendario y las reservas siguen disponibles. <a href="cookies.html">Política de cookies</a></p>
     </div>
-    <button type="button" class="cookie-close" data-cookie-reject aria-label="Cerrar y rechazar los servicios opcionales">×</button>
+    <button type="button" class="cookie-close" data-cookie-reject aria-label="Cerrar y dejar el mapa desactivado">×</button>
     <div class="cookie-actions">
       <button type="button" class="button button-outline" data-cookie-reject>Rechazar todo</button>
       <button type="button" class="button button-outline" data-cookie-preferences>Personalizar</button>
@@ -56,9 +56,8 @@
   </section>
   <dialog id="cookie-dialog" class="cookie-dialog" aria-labelledby="cookie-dialog-title">
     <h2 id="cookie-dialog-title">Preferencias de cookies</h2>
-    <p>Elige qué servicios externos activar. Puedes cambiar tus preferencias en cualquier momento desde el pie de página. <a href="cookies.html">Política de cookies</a></p>
+    <p>Puedes activar o desactivar el mapa de Google en cualquier momento desde el pie de página. <a href="cookies.html">Política de cookies</a></p>
     <form method="dialog" id="cookie-options">
-      <label><input type="checkbox" name="hostex"><span><strong>Calendario de Hostex</strong><small>Muestra la disponibilidad y las opciones de reserva directa.</small></span></label>
       <label><input type="checkbox" name="maps"><span><strong>Mapa de Google</strong><small>Muestra el mapa interactivo dentro del sitio.</small></span></label>
       <div class="cookie-actions">
         <button type="button" class="button button-outline" data-cookie-reject>Rechazar todo</button>

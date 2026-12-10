@@ -142,10 +142,7 @@
         <div class="booking-grid">
           <div class="booking-panel hostex-panel" aria-labelledby="hostex-title">
             <h3 id="hostex-title">Boek rechtstreeks</h3>
-            <template id="hostex-template"><hostex-booking-widget listing-id="124742" id="eyJob3N0X2lkIjoiMTA1OTU2Iiwid2lkZ2V0X2hvc3QiOiJodHRwczovL3cuaG9zdGV4Ym9va2luZy5zaXRlIn0="></hostex-booking-widget></template>
-            <div id="hostex-mount"></div>
-            <p class="note" data-service-placeholder="hostex">Schakel Hostex in bij je cookievoorkeuren om de ingebouwde kalender te gebruiken.</p>
-            <button type="button" class="button button-outline" data-service-placeholder="hostex" data-cookie-preferences hidden>Cookievoorkeuren</button>
+            <hostex-booking-widget listing-id="124742" id="eyJob3N0X2lkIjoiMTA1OTU2Iiwid2lkZ2V0X2hvc3QiOiJodHRwczovL3cuaG9zdGV4Ym9va2luZy5zaXRlIn0="></hostex-booking-widget>
             <p id="hostex-status" class="note" role="status"></p>
             <noscript><p class="note">Schakel JavaScript in om de beschikbare data op Hostex te bekijken.</p></noscript>
           </div>
@@ -334,9 +331,9 @@
   <section id="cookie-banner" class="cookie-banner" aria-labelledby="cookie-title" hidden>
     <div>
       <h2 id="cookie-title">Cookies en externe diensten</h2>
-      <p>De site onthoudt je keuzes. De Hostex-kalender en Google-kaart zijn optioneel en laden alleen als je toestemming geeft. <a href="cookies.html">Cookiebeleid</a></p>
+      <p>Je kunt kiezen of je de ingesloten Google-kaart wilt laden. De kalender en boekingsopties blijven beschikbaar. <a href="cookies.html">Cookiebeleid</a></p>
     </div>
-    <button type="button" class="cookie-close" data-cookie-reject aria-label="Sluiten en optionele diensten weigeren">×</button>
+    <button type="button" class="cookie-close" data-cookie-reject aria-label="Sluiten en de kaart uit laten">×</button>
     <div class="cookie-actions">
       <button type="button" class="button button-outline" data-cookie-reject>Alles weigeren</button>
       <button type="button" class="button button-outline" data-cookie-preferences>Aanpassen</button>
@@ -345,9 +342,8 @@
   </section>
   <dialog id="cookie-dialog" class="cookie-dialog" aria-labelledby="cookie-dialog-title">
     <h2 id="cookie-dialog-title">Cookievoorkeuren</h2>
-    <p>Kies welke externe diensten je wilt inschakelen. Je kunt je keuze altijd wijzigen via de voettekst. <a href="cookies.html">Cookiebeleid</a></p>
+    <p>Je kunt de Google-kaart altijd aan- of uitzetten via de voettekst. <a href="cookies.html">Cookiebeleid</a></p>
     <form method="dialog" id="cookie-options">
-      <label><input type="checkbox" name="hostex"><span><strong>Hostex-kalender</strong><small>Toont beschikbaarheid en mogelijkheden om rechtstreeks te boeken.</small></span></label>
       <label><input type="checkbox" name="maps"><span><strong>Google-kaart</strong><small>Toont de interactieve kaart op de site.</small></span></label>
       <div class="cookie-actions">
         <button type="button" class="button button-outline" data-cookie-reject>Alles weigeren</button>

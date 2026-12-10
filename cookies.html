@@ -15,19 +15,19 @@
     <p class="note">Bozza da completare e approvare prima della pubblicazione.</p>
 
     <h2>Memoria del browser</h2>
-    <p>Il codice del sito non imposta cookie propri né include strumenti di analisi o pubblicità. Usa la memoria locale del browser per ricordare la lingua scelta manualmente e la scelta relativa ai servizi esterni.</p>
-    <p>La scelta sui servizi esterni, incluso il rifiuto, vale sei mesi dalla sua registrazione. Alla scadenza il banner viene riproposto e i servizi facoltativi restano bloccati fino a una nuova scelta. Se mancano le preferenze nel browser, ad esempio dopo averle cancellate, il banner può comparire prima.</p>
+    <p>Il codice del sito non imposta cookie propri né include strumenti di analisi o pubblicità. Usa la memoria locale del browser per ricordare la lingua scelta manualmente e la scelta relativa alla mappa incorporata.</p>
+    <p>La scelta sulla mappa, incluso il rifiuto, vale sei mesi dalla registrazione. Alla scadenza il banner viene riproposto e la mappa resta bloccata fino a una nuova scelta. Se mancano le preferenze nel browser, ad esempio dopo averle cancellate, il banner può comparire prima.</p>
     <p>La preferenza della lingua è conservata fino a quando la cancelli dalle impostazioni del browser.</p>
 
     <ul>
       <li><code>pacific-preferred-language</code> <span>Lingua selezionata manualmente.</span></li>
-      <li><code>pacific-cookie-preferences</code> <span>Scelta per Hostex e Google Maps e versione del meccanismo di consenso.</span></li>
+      <li><code>pacific-cookie-preferences</code> <span>Scelta per la mappa Google, versione del meccanismo e scadenza.</span></li>
     </ul>
 
     <h2>Servizi esterni e gestione delle scelte</h2>
-    <p>Hostex e la mappa incorporata di Google rimangono bloccati fino alla scelta per ciascun servizio. Se attivati, i fornitori possono usare propri cookie o tecnologie simili. Nomi, finalità e durate effettive di queste tecnologie e degli eventuali cookie impostati dall’hosting devono essere verificati in produzione prima di finalizzare questa informativa.</p>
+    <p>Hostex si carica indipendentemente dalla scelta nel banner. La mappa Google si carica solo con il consenso. I fornitori possono usare cookie o tecnologie simili quando i loro servizi vengono caricati. Nomi, finalità e durate effettive, inclusi eventuali cookie dell’hosting, restano da verificare. I cookie Hostex non verificati non sono classificati come necessari in questa bozza.</p>
     <p>I link verso Airbnb, Booking.com, Vrbo, WhatsApp e Google Maps aprono servizi esterni. Per il trattamento effettuato dopo l’apertura valgono le informative dei rispettivi fornitori.</p>
-    <p>Puoi rifiutare i servizi facoltativi, accettarli o scegliere quali attivare. Puoi modificare o revocare la scelta dal footer. La revoca blocca ulteriori caricamenti sul sito. Per cancellare dati eventualmente salvati in precedenza dai fornitori, usa le impostazioni del browser.</p>
+    <p>Puoi modificare o revocare la scelta sulla mappa dal footer. La revoca rimuove la mappa incorporata e blocca ulteriori caricamenti. Per cancellare dati eventualmente salvati in precedenza dai fornitori, usa le impostazioni del browser.</p>
     <h2>Riferimenti normativi</h2>
     <ul>
       <li><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">Regolamento (UE) 2016/679 (GDPR)</a></li>
@@ -45,9 +45,9 @@
   <section id="cookie-banner" class="cookie-banner" aria-labelledby="cookie-title" hidden>
     <div>
       <h2 id="cookie-title">Cookie e servizi esterni</h2>
-      <p>Il sito ricorda le tue scelte. Il calendario Hostex e la mappa Google sono facoltativi e vengono caricati solo se li autorizzi. <a href="cookies.html">Cookie Policy</a></p>
+      <p>Puoi scegliere se caricare la mappa Google incorporata. Il calendario e le prenotazioni restano disponibili. <a href="cookies.html">Cookie Policy</a></p>
     </div>
-    <button type="button" class="cookie-close" data-cookie-reject aria-label="Chiudi e rifiuta i servizi facoltativi">×</button>
+    <button type="button" class="cookie-close" data-cookie-reject aria-label="Chiudi e lascia la mappa disattivata">×</button>
     <div class="cookie-actions">
       <button type="button" class="button button-outline" data-cookie-reject>Rifiuta tutti</button>
       <button type="button" class="button button-outline" data-cookie-preferences>Personalizza</button>
@@ -56,9 +56,8 @@
   </section>
   <dialog id="cookie-dialog" class="cookie-dialog" aria-labelledby="cookie-dialog-title">
     <h2 id="cookie-dialog-title">Preferenze cookie</h2>
-    <p>Puoi scegliere quali servizi esterni attivare. Puoi cambiare scelta in qualsiasi momento dal footer. <a href="cookies.html">Cookie Policy</a></p>
+    <p>Puoi attivare o disattivare la mappa Google in qualsiasi momento dal footer. <a href="cookies.html">Cookie Policy</a></p>
     <form method="dialog" id="cookie-options">
-      <label><input type="checkbox" name="hostex"><span><strong>Calendario Hostex</strong><small>Mostra disponibilità e opzioni di prenotazione diretta.</small></span></label>
       <label><input type="checkbox" name="maps"><span><strong>Mappa Google</strong><small>Mostra la mappa interattiva all’interno del sito.</small></span></label>
       <div class="cookie-actions">
         <button type="button" class="button button-outline" data-cookie-reject>Rifiuta tutti</button>

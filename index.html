@@ -142,10 +142,7 @@
         <div class="booking-grid">
           <div class="booking-panel hostex-panel" aria-labelledby="hostex-title">
             <h3 id="hostex-title">Prenota direttamente</h3>
-            <template id="hostex-template"><hostex-booking-widget listing-id="124742" id="eyJob3N0X2lkIjoiMTA1OTU2Iiwid2lkZ2V0X2hvc3QiOiJodHRwczovL3cuaG9zdGV4Ym9va2luZy5zaXRlIn0="></hostex-booking-widget></template>
-            <div id="hostex-mount"></div>
-            <p class="note" data-service-placeholder="hostex">Per usare il calendario incorporato, abilita Hostex nelle preferenze cookie.</p>
-            <button type="button" class="button button-outline" data-service-placeholder="hostex" data-cookie-preferences hidden>Preferenze cookie</button>
+            <hostex-booking-widget listing-id="124742" id="eyJob3N0X2lkIjoiMTA1OTU2Iiwid2lkZ2V0X2hvc3QiOiJodHRwczovL3cuaG9zdGV4Ym9va2luZy5zaXRlIn0="></hostex-booking-widget>
             <p id="hostex-status" class="note" role="status"></p>
             <noscript><p class="note">Attiva JavaScript per consultare le date su Hostex.</p></noscript>
           </div>
@@ -334,9 +331,9 @@
   <section id="cookie-banner" class="cookie-banner" aria-labelledby="cookie-title" hidden>
     <div>
       <h2 id="cookie-title">Cookie e servizi esterni</h2>
-      <p>Il sito ricorda le tue scelte. Il calendario Hostex e la mappa Google sono facoltativi e vengono caricati solo se li autorizzi. <a href="cookies.html">Cookie Policy</a></p>
+      <p>Puoi scegliere se caricare la mappa Google incorporata. Il calendario e le prenotazioni restano disponibili. <a href="cookies.html">Cookie Policy</a></p>
     </div>
-    <button type="button" class="cookie-close" data-cookie-reject aria-label="Chiudi e rifiuta i servizi facoltativi">×</button>
+    <button type="button" class="cookie-close" data-cookie-reject aria-label="Chiudi e lascia la mappa disattivata">×</button>
     <div class="cookie-actions">
       <button type="button" class="button button-outline" data-cookie-reject>Rifiuta tutti</button>
       <button type="button" class="button button-outline" data-cookie-preferences>Personalizza</button>
@@ -345,9 +342,8 @@
   </section>
   <dialog id="cookie-dialog" class="cookie-dialog" aria-labelledby="cookie-dialog-title">
     <h2 id="cookie-dialog-title">Preferenze cookie</h2>
-    <p>Puoi scegliere quali servizi esterni attivare. Puoi cambiare scelta in qualsiasi momento dal footer. <a href="cookies.html">Cookie Policy</a></p>
+    <p>Puoi attivare o disattivare la mappa Google in qualsiasi momento dal footer. <a href="cookies.html">Cookie Policy</a></p>
     <form method="dialog" id="cookie-options">
-      <label><input type="checkbox" name="hostex"><span><strong>Calendario Hostex</strong><small>Mostra disponibilità e opzioni di prenotazione diretta.</small></span></label>
       <label><input type="checkbox" name="maps"><span><strong>Mappa Google</strong><small>Mostra la mappa interattiva all’interno del sito.</small></span></label>
       <div class="cookie-actions">
         <button type="button" class="button button-outline" data-cookie-reject>Rifiuta tutti</button>
