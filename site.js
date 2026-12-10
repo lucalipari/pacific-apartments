@@ -140,26 +140,6 @@ document.querySelector('#hero-prev').addEventListener('click', () => showSlide(c
 document.querySelector('#hero-next').addEventListener('click', () => showSlide(currentSlide + 1));
 dots.forEach((dot, index) => dot.addEventListener('click', () => showSlide(index)));
 
-const hostexStatus = document.querySelector('#hostex-status');
-const widgetElement = 'hostex-booking-widget';
-const widgetScript = document.createElement('script');
-widgetScript.type = 'module';
-widgetScript.src = 'https://hostex.io/app/assets/js/hostex-widget.js?version=1796827973275';
-hostexStatus.textContent = messages.bookingLoading;
-
-function showHostexUnavailable() {
-  clearTimeout(widgetTimeout);
-  hostexStatus.textContent = messages.bookingUnavailable;
-}
-
-const widgetTimeout = setTimeout(showHostexUnavailable, 15000);
-widgetScript.addEventListener('error', showHostexUnavailable, { once: true });
-customElements.whenDefined(widgetElement).then(() => {
-  clearTimeout(widgetTimeout);
-  hostexStatus.textContent = '';
-});
-document.head.append(widgetScript);
-
 const request = document.querySelector('#request');
 const arrival = document.querySelector('#arrival');
 const departure = document.querySelector('#departure');

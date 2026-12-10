@@ -8,6 +8,7 @@
   <link rel="preload" href="fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="site.js" defer></script>
+  <script src="consent.js" defer></script>
   <!-- localized head -->
   <link rel="canonical" href="https://pacific-apartments.it/">
   <link rel="alternate" hreflang="it" href="https://pacific-apartments.it/">
@@ -123,7 +124,10 @@
         <div class="booking-grid">
           <div class="booking-panel hostex-panel" aria-labelledby="hostex-title">
             <h3 id="hostex-title">Prenota direttamente</h3>
-            <hostex-booking-widget listing-id="124742" id="eyJob3N0X2lkIjoiMTA1OTU2Iiwid2lkZ2V0X2hvc3QiOiJodHRwczovL3cuaG9zdGV4Ym9va2luZy5zaXRlIn0="></hostex-booking-widget>
+            <template id="hostex-template"><hostex-booking-widget listing-id="124742" id="eyJob3N0X2lkIjoiMTA1OTU2Iiwid2lkZ2V0X2hvc3QiOiJodHRwczovL3cuaG9zdGV4Ym9va2luZy5zaXRlIn0="></hostex-booking-widget></template>
+            <div id="hostex-mount"></div>
+            <p class="note" data-service-placeholder="hostex">Per usare il calendario incorporato, abilita Hostex nelle preferenze cookie.</p>
+            <button type="button" class="button button-outline" data-service-placeholder="hostex" data-cookie-preferences hidden>Preferenze cookie</button>
             <p id="hostex-status" class="note" role="status"></p>
             <noscript><p class="note">Attiva JavaScript per consultare le date su Hostex.</p></noscript>
           </div>
@@ -148,7 +152,8 @@
             <label>Numero di telefono (facoltativo) <input id="phone" name="telefono" type="tel" autocomplete="tel"></label>
             <label>Messaggio <textarea id="message" name="messaggio" rows="3" required></textarea></label>
             <div class="booking-actions">
-              <p id="request-privacy" class="note">I dati del modulo vengono trasmessi tramite Netlify Forms per gestire la tua richiesta e risponderti. Il numero di telefono è facoltativo.</p>
+              <p id="request-privacy" class="note">Luca Lipari usa i dati per gestire la tua richiesta e risponderti tramite Netlify Forms. Il numero di telefono è facoltativo. <a href="privacy.html">Privacy Policy</a></p>
+              <label class="newsletter-option"><input type="checkbox" name="newsletter-consenso" value="privacy-v1"><span>Acconsento a ricevere via email la newsletter di Pacific Apartments. La scelta è facoltativa e revocabile in qualsiasi momento.</span></label>
               <button type="submit" class="button button-navy">Invia richiesta <span class="arrow up-right" aria-hidden="true"></span></button>
               <p id="status" class="note form-status" role="status"></p>
             </div>
@@ -267,7 +272,12 @@
           <div><h2 id="map-title">Dove siamo</h2><p>Via Richard Gordon, 5 · Castellaneta Marina · Puglia</p></div>
           <a class="button button-outline" href="https://www.google.com/maps/search/?api=1&amp;query=40.463891%2C16.935323" target="_blank" rel="noopener">Apri la mappa <span class="arrow up-right" aria-hidden="true"></span></a>
         </div>
-        <iframe class="map" title="Mappa Pacific Apartments – Via Richard Gordon 5" src="https://maps.google.com/maps?q=40.463891%2C16.935323&amp;z=17&amp;output=embed" width="1200" height="360" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="map-placeholder" data-service-placeholder="maps">
+          <p>Per vedere la mappa incorporata, abilita Google Maps nelle preferenze cookie.</p>
+          <button type="button" class="button button-outline" data-cookie-preferences hidden>Preferenze cookie</button>
+        </div>
+        <template id="maps-template"><iframe class="map" title="Mappa Pacific Apartments – Via Richard Gordon 5" src="https://maps.google.com/maps?q=40.463891%2C16.935323&amp;z=17&amp;output=embed" width="1200" height="360" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></template>
+        <div id="maps-mount"></div>
       </div>
     </section>
   </main>
@@ -285,6 +295,11 @@
         <div><dt>CIR</dt><dd>073003C200098156</dd></div>
         <div><dt>CIN</dt><dd>IT073003C200098156</dd></div>
       </dl>
+      <nav class="footer-policy" aria-label="Privacy e cookie">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="cookies.html">Cookie Policy</a>
+        <button type="button" data-cookie-preferences hidden>Preferenze cookie</button>
+      </nav>
     </div>
   </footer>
 
@@ -297,5 +312,33 @@
       <button id="photo-next" type="button" class="icon-button" aria-label="Fotografia successiva"><span class="arrow right" aria-hidden="true"></span></button>
     </div>
   </dialog>
+  <!-- consent interface -->
+  <section id="cookie-banner" class="cookie-banner" aria-labelledby="cookie-title" hidden>
+    <div>
+      <h2 id="cookie-title">Cookie e servizi esterni</h2>
+      <p>Il sito ricorda le tue scelte. Il calendario Hostex e la mappa Google sono facoltativi e vengono caricati solo se li autorizzi. <a href="cookies.html">Cookie Policy</a></p>
+    </div>
+    <button type="button" class="cookie-close" data-cookie-reject aria-label="Chiudi e rifiuta i servizi facoltativi">×</button>
+    <div class="cookie-actions">
+      <button type="button" class="button button-outline" data-cookie-reject>Rifiuta tutti</button>
+      <button type="button" class="button button-outline" data-cookie-preferences>Personalizza</button>
+      <button type="button" class="button button-outline" data-cookie-accept>Accetta tutti</button>
+    </div>
+  </section>
+  <dialog id="cookie-dialog" class="cookie-dialog" aria-labelledby="cookie-dialog-title">
+    <h2 id="cookie-dialog-title">Preferenze cookie</h2>
+    <p>Puoi scegliere quali servizi esterni attivare. Puoi cambiare scelta in qualsiasi momento dal footer. <a href="cookies.html">Cookie Policy</a></p>
+    <form method="dialog" id="cookie-options">
+      <label><input type="checkbox" name="hostex"><span><strong>Calendario Hostex</strong><small>Mostra disponibilità e opzioni di prenotazione diretta.</small></span></label>
+      <label><input type="checkbox" name="maps"><span><strong>Mappa Google</strong><small>Mostra la mappa interattiva all’interno del sito.</small></span></label>
+      <div class="cookie-actions">
+        <button type="button" class="button button-outline" data-cookie-reject>Rifiuta tutti</button>
+        <button type="button" class="button button-outline" data-cookie-accept>Accetta tutti</button>
+        <button type="submit" class="button button-outline">Salva preferenze</button>
+        <button type="button" class="button button-outline" data-cookie-cancel>Annulla</button>
+      </div>
+    </form>
+  </dialog>
+  <!-- /consent interface -->
 </body>
 </html>

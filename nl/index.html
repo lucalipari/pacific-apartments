@@ -8,6 +8,7 @@
   <link rel="preload" href="../fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../styles.css">
   <script src="../site.js" defer></script>
+  <script src="../consent.js" defer></script>
   <!-- localized head -->
   <link rel="canonical" href="https://pacific-apartments.it/nl/">
   <link rel="alternate" hreflang="it" href="https://pacific-apartments.it/">
@@ -123,7 +124,10 @@
         <div class="booking-grid">
           <div class="booking-panel hostex-panel" aria-labelledby="hostex-title">
             <h3 id="hostex-title">Boek rechtstreeks</h3>
-            <hostex-booking-widget listing-id="124742" id="eyJob3N0X2lkIjoiMTA1OTU2Iiwid2lkZ2V0X2hvc3QiOiJodHRwczovL3cuaG9zdGV4Ym9va2luZy5zaXRlIn0="></hostex-booking-widget>
+            <template id="hostex-template"><hostex-booking-widget listing-id="124742" id="eyJob3N0X2lkIjoiMTA1OTU2Iiwid2lkZ2V0X2hvc3QiOiJodHRwczovL3cuaG9zdGV4Ym9va2luZy5zaXRlIn0="></hostex-booking-widget></template>
+            <div id="hostex-mount"></div>
+            <p class="note" data-service-placeholder="hostex">Schakel Hostex in bij je cookievoorkeuren om de ingebouwde kalender te gebruiken.</p>
+            <button type="button" class="button button-outline" data-service-placeholder="hostex" data-cookie-preferences hidden>Cookievoorkeuren</button>
             <p id="hostex-status" class="note" role="status"></p>
             <noscript><p class="note">Schakel JavaScript in om de beschikbare data op Hostex te bekijken.</p></noscript>
           </div>
@@ -148,7 +152,8 @@
             <label>Telefoonnummer (optioneel) <input id="phone" name="telefono" type="tel" autocomplete="tel"></label>
             <label>Bericht <textarea id="message" name="messaggio" rows="3" required></textarea></label>
             <div class="booking-actions">
-              <p id="request-privacy" class="note">We ontvangen je gegevens via Netlify Forms om je aanvraag te behandelen en te beantwoorden. Je telefoonnummer is optioneel.</p>
+              <p id="request-privacy" class="note">Luca Lipari gebruikt je gegevens om je aanvraag via Netlify Forms te behandelen en te beantwoorden. Je telefoonnummer is optioneel. <a href="privacy.html">Privacyverklaring</a></p>
+              <label class="newsletter-option"><input type="checkbox" name="newsletter-consenso" value="privacy-v1"><span>Ik geef toestemming om de nieuwsbrief van Pacific Apartments per e-mail te ontvangen. Dit is vrijwillig en ik kan mijn toestemming altijd intrekken.</span></label>
               <button type="submit" class="button button-navy">Aanvraag versturen <span class="arrow up-right" aria-hidden="true"></span></button>
               <p id="status" class="note form-status" role="status"></p>
             </div>
@@ -267,7 +272,12 @@
           <div><h2 id="map-title">Locatie</h2><p>Via Richard Gordon, 5 · Castellaneta Marina · Puglia</p></div>
           <a class="button button-outline" href="https://www.google.com/maps/search/?api=1&amp;query=40.463891%2C16.935323" target="_blank" rel="noopener">Open de kaart <span class="arrow up-right" aria-hidden="true"></span></a>
         </div>
-        <iframe class="map" title="Kaart van Pacific Apartments – Via Richard Gordon 5" src="https://maps.google.com/maps?q=40.463891%2C16.935323&amp;z=17&amp;output=embed" width="1200" height="360" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="map-placeholder" data-service-placeholder="maps">
+          <p>Schakel Google Maps in bij je cookievoorkeuren om de ingebouwde kaart te zien.</p>
+          <button type="button" class="button button-outline" data-cookie-preferences hidden>Cookievoorkeuren</button>
+        </div>
+        <template id="maps-template"><iframe class="map" title="Kaart van Pacific Apartments – Via Richard Gordon 5" src="https://maps.google.com/maps?q=40.463891%2C16.935323&amp;z=17&amp;output=embed" width="1200" height="360" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></template>
+        <div id="maps-mount"></div>
       </div>
     </section>
   </main>
@@ -285,6 +295,11 @@
         <div><dt>CIR</dt><dd>073003C200098156</dd></div>
         <div><dt>CIN</dt><dd>IT073003C200098156</dd></div>
       </dl>
+      <nav class="footer-policy" aria-label="Privacy en cookies">
+        <a href="privacy.html">Privacyverklaring</a>
+        <a href="cookies.html">Cookiebeleid</a>
+        <button type="button" data-cookie-preferences hidden>Cookievoorkeuren</button>
+      </nav>
     </div>
   </footer>
 
@@ -297,5 +312,33 @@
       <button id="photo-next" type="button" class="icon-button" aria-label="Volgende foto"><span class="arrow right" aria-hidden="true"></span></button>
     </div>
   </dialog>
+  <!-- consent interface -->
+  <section id="cookie-banner" class="cookie-banner" aria-labelledby="cookie-title" hidden>
+    <div>
+      <h2 id="cookie-title">Cookies en externe diensten</h2>
+      <p>De site onthoudt je keuzes. De Hostex-kalender en Google-kaart zijn optioneel en laden alleen als je toestemming geeft. <a href="cookies.html">Cookiebeleid</a></p>
+    </div>
+    <button type="button" class="cookie-close" data-cookie-reject aria-label="Sluiten en optionele diensten weigeren">×</button>
+    <div class="cookie-actions">
+      <button type="button" class="button button-outline" data-cookie-reject>Alles weigeren</button>
+      <button type="button" class="button button-outline" data-cookie-preferences>Aanpassen</button>
+      <button type="button" class="button button-outline" data-cookie-accept>Alles accepteren</button>
+    </div>
+  </section>
+  <dialog id="cookie-dialog" class="cookie-dialog" aria-labelledby="cookie-dialog-title">
+    <h2 id="cookie-dialog-title">Cookievoorkeuren</h2>
+    <p>Kies welke externe diensten je wilt inschakelen. Je kunt je keuze altijd wijzigen via de voettekst. <a href="cookies.html">Cookiebeleid</a></p>
+    <form method="dialog" id="cookie-options">
+      <label><input type="checkbox" name="hostex"><span><strong>Hostex-kalender</strong><small>Toont beschikbaarheid en mogelijkheden om rechtstreeks te boeken.</small></span></label>
+      <label><input type="checkbox" name="maps"><span><strong>Google-kaart</strong><small>Toont de interactieve kaart op de site.</small></span></label>
+      <div class="cookie-actions">
+        <button type="button" class="button button-outline" data-cookie-reject>Alles weigeren</button>
+        <button type="button" class="button button-outline" data-cookie-accept>Alles accepteren</button>
+        <button type="submit" class="button button-outline">Voorkeuren opslaan</button>
+        <button type="button" class="button button-outline" data-cookie-cancel>Annuleren</button>
+      </div>
+    </form>
+  </dialog>
+  <!-- /consent interface -->
 </body>
 </html>

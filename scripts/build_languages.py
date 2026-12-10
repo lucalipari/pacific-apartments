@@ -41,6 +41,8 @@ UNCHANGED = {
     "WhatsApp", "Matera", "Metaponto", "Taranto", "Via Richard Gordon, 5 · Castellaneta Marina",
     "luca.lipari@gmail.com", "WhatsApp +39 347 100 9004",
     "CIR", "CIN", "073003C200098156", "IT073003C200098156",
+    "+39 347 1009004", "·", "CIR 073003C200098156 · CIN IT073003C200098156", "×",
+    "pacific-preferred-language", "pacific-cookie-preferences",
 }
 TRANSLATABLE_ATTRIBUTES = re.compile(r'\b(alt|aria-label|title|content)="([^"]*)"')
 ASSET_ATTRIBUTES = re.compile(r'\b(src|srcset|href)="([^"]*)"')
@@ -141,6 +143,12 @@ def main():
     template = homepage.read_text(encoding="utf-8")
     template = re.sub(r"  <!-- localized head -->.*?  <!-- /localized head -->\n", "", template, flags=re.S)
     template = re.sub(r'      <details class="language">.*?</details>', "      <!-- language selector -->", template, flags=re.S)
+    template = re.sub(r"  <!-- consent interface -->.*?  <!-- /consent interface -->\n", "", template, flags=re.S)
+    consent = (ROOT / "scripts/consent.html").read_text(encoding="utf-8")
+    template = template.replace(
+        "</body>", "  <!-- consent interface -->\n" + consent + "  <!-- /consent interface -->\n</body>", 1,
+    )
+    policy_template = (ROOT / "scripts/policy-page.html").read_text(encoding="utf-8")
     translations = read_translations()
     for language in LANGUAGES:
         html = localize_html(template, language, translations)
@@ -156,6 +164,16 @@ def main():
         destination = ROOT / language_path(language) / "index.html"
         destination.parent.mkdir(exist_ok=True)
         destination.write_text(html, encoding="utf-8")
+        for name, title in (("privacy", "Privacy Policy"), ("cookies", "Cookie Policy")):
+            content = (ROOT / f"scripts/{name}.html").read_text(encoding="utf-8")
+            policy = (
+                policy_template.replace("<!-- policy title -->", title)
+                .replace("    <!-- policy content -->", content.rstrip())
+                .replace("  <!-- consent interface -->", consent.rstrip())
+            )
+            destination.with_name(f"{name}.html").write_text(
+                localize_html(policy, language, translations), encoding="utf-8",
+            )
 
 
 if __name__ == "__main__":

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Cookie Policy</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../consent.js" defer></script>
+</head>
+<body>
+  <main class="policy-page">
+    <a class="text-link" href="./">Back to the site</a>
+    <h1>Cookie Policy</h1>
+    <p class="note">Draft to complete and approve before publication.</p>
+
+    <h2>Browser storage</h2>
+    <p>The site code sets no first-party cookies and includes no analytics or advertising tools. It uses local browser storage to remember your manual language choice and, when made, your choice about external services. These technical entries remain until the browser or user deletes them.</p>
+
+    <ul>
+      <li><code>pacific-preferred-language</code> <span>Language selected manually.</span></li>
+      <li><code>pacific-cookie-preferences</code> <span>Choice for Hostex and Google Maps and version of the consent mechanism.</span></li>
+    </ul>
+
+    <h2>External services and your choices</h2>
+    <p>Hostex and the embedded Google map remain blocked until you opt in to each service. Once enabled, the providers may use their own cookies or similar technologies. The actual names, purposes and durations of these technologies and any hosting cookies must be verified in production before this notice is finalised.</p>
+    <p>Links to Airbnb, Booking.com, Vrbo, WhatsApp and Google Maps open external services. Their own privacy notices apply to processing after you open them.</p>
+    <p>You can reject optional services, accept them or choose which ones to enable. Change or withdraw your choice from the footer. Withdrawal stops further loads on the site. Use your browser settings to remove data that providers may already have stored.</p>
+    <h2>Legal references</h2>
+    <ul>
+      <li><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">Regulation (EU) 2016/679 (GDPR)</a></li>
+      <li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2003-06-30;196">Article 122 of the Italian Privacy Code</a></li>
+      <li><a href="https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9677876">Italian data protection authority cookie guidelines (10 June 2021)</a></li>
+    </ul>
+    <footer>
+      <nav class="footer-policy" aria-label="Privacy and cookies">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="cookies.html">Cookie Policy</a>
+        <button type="button" data-cookie-preferences hidden>Cookie preferences</button>
+      </nav>
+    </footer>
+  </main>
+  <section id="cookie-banner" class="cookie-banner" aria-labelledby="cookie-title" hidden>
+    <div>
+      <h2 id="cookie-title">Cookies and external services</h2>
+      <p>This site remembers your choices. The Hostex calendar and Google map are optional and load only if you allow them. <a href="cookies.html">Cookie Policy</a></p>
+    </div>
+    <button type="button" class="cookie-close" data-cookie-reject aria-label="Close and reject optional services">×</button>
+    <div class="cookie-actions">
+      <button type="button" class="button button-outline" data-cookie-reject>Reject all</button>
+      <button type="button" class="button button-outline" data-cookie-preferences>Customise</button>
+      <button type="button" class="button button-outline" data-cookie-accept>Accept all</button>
+    </div>
+  </section>
+  <dialog id="cookie-dialog" class="cookie-dialog" aria-labelledby="cookie-dialog-title">
+    <h2 id="cookie-dialog-title">Cookie preferences</h2>
+    <p>Choose which external services to enable. You can change your choice at any time from the footer. <a href="cookies.html">Cookie Policy</a></p>
+    <form method="dialog" id="cookie-options">
+      <label><input type="checkbox" name="hostex"><span><strong>Hostex calendar</strong><small>Shows availability and direct booking options.</small></span></label>
+      <label><input type="checkbox" name="maps"><span><strong>Google map</strong><small>Shows an interactive map on the site.</small></span></label>
+      <div class="cookie-actions">
+        <button type="button" class="button button-outline" data-cookie-reject>Reject all</button>
+        <button type="button" class="button button-outline" data-cookie-accept>Accept all</button>
+        <button type="submit" class="button button-outline">Save preferences</button>
+        <button type="button" class="button button-outline" data-cookie-cancel>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
