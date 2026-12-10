@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Pacific Apartments, a holiday home for 5–6 guests in Castellaneta Marina, Puglia.">
-  <title>Pacific Apartments | Holiday villa in Castellaneta Marina</title>
+  <meta name="description" content="A holiday villa for 5–6 guests in the pinewoods of Castellaneta Marina on Puglia’s Ionian coast. Explore the villa, nearby beaches and booking options.">
+  <title>Pacific Apartments | Holiday villa in Castellaneta Marina, Puglia</title>
   <link rel="preload" href="../fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../styles.css">
   <script src="../site.js" defer></script>
@@ -18,6 +18,24 @@
   <link rel="alternate" hreflang="nl" href="https://pacific-apartments.it/nl/">
   <link rel="alternate" hreflang="es" href="https://pacific-apartments.it/es/">
   <link rel="alternate" hreflang="x-default" href="https://pacific-apartments.it/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pacific Apartments Castellaneta Marina">
+  <meta property="og:title" content="Pacific Apartments | Holiday villa in Castellaneta Marina, Puglia">
+  <meta property="og:description" content="A holiday villa for 5–6 guests in the pinewoods of Castellaneta Marina on Puglia’s Ionian coast. Explore the villa, nearby beaches and booking options.">
+  <meta property="og:url" content="https://pacific-apartments.it/en/">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:image" content="https://pacific-apartments.it/villa-home-1.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1448">
+  <meta property="og:image:height" content="1086">
+  <meta property="og:image:alt" content="Exterior of the villa among the pines">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VacationRental", "@id": "https://pacific-apartments.it/#pacific-apartments", "name": "Pacific Apartments Castellaneta Marina", "description": "A holiday villa for 5–6 guests in the pinewoods of Castellaneta Marina on Puglia’s Ionian coast. Explore the villa, nearby beaches and booking options.", "url": "https://pacific-apartments.it/en/", "identifier": "IT073003C200098156", "image": ["https://pacific-apartments.it/villa-home-1.jpg", "https://pacific-apartments.it/home2.jpeg", "https://pacific-apartments.it/images/gallery/gallery-veranda.webp", "https://pacific-apartments.it/images/gallery/gallery-villa-pineta.webp", "https://pacific-apartments.it/images/gallery/gallery-giardino.webp", "https://pacific-apartments.it/images/gallery/villa-interno-1600.webp", "https://pacific-apartments.it/images/gallery/villa-portico-1600.webp", "https://pacific-apartments.it/images/gallery/villa-soggiorno-1600.webp"], "address": {"@type": "PostalAddress", "streetAddress": "Via Richard Gordon, 5", "addressLocality": "Castellaneta Marina", "addressRegion": "Puglia", "addressCountry": "IT"}, "geo": {"@type": "GeoCoordinates", "latitude": 40.463891, "longitude": 16.935323}, "telephone": "+393471009004", "email": "luca.lipari@gmail.com", "containsPlace": {"@type": "Accommodation", "occupancy": {"@type": "QuantitativeValue", "maxValue": 6}}}</script>
   <script type="application/json" id="site-messages">
     {"pauseSlideshow": "Pause slideshow", "playSlideshow": "Play slideshow", "browserLanguage": "Browser language", "preferredLanguage": "Preferred language", "bookingLoading": "Loading booking options…", "bookingUnavailable": "Hostex is currently unavailable. You can check Airbnb or use the enquiry form.", "dateOrder": "The departure date must be after the arrival date.", "fullNameRequired": "Please enter your full name.", "messageRequired": "Please enter a message.", "fieldRequired": "Please fill in this field.", "invalidEmail": "Please enter a valid email address.", "pastDate": "Choose a date from today onwards.", "invalidDate": "Please enter a valid date.", "sending": "Sending your enquiry…", "sent": "Thank you for getting in touch! We’ve received your enquiry and will get back to you as soon as possible.", "sendError": "We couldn’t send your enquiry. Please try again shortly.", "photoPosition": "{current} of {total}"}
   </script>
@@ -65,8 +83,8 @@
         </div>
       </div>
       <div class="hero-media" aria-label="Photos of the villa">
-        <img class="hero-photo current" src="../villa-home-1.jpg" alt="Exterior of the villa among the pines" width="1448" height="1086" fetchpriority="high">
-        <img class="hero-photo" src="../home2.jpeg" alt="A second view of the villa" width="1448" height="1086" aria-hidden="true">
+        <img class="hero-photo current" src="../villa-home-1.jpg" srcset="../images/optimized/villa-hero-640.webp 640w, ../images/optimized/villa-hero-960.webp 960w, ../images/optimized/villa-hero-1448.webp 1448w" sizes="100vw" alt="Exterior of the villa among the pines" width="1448" height="1086" fetchpriority="high">
+        <img class="hero-photo" src="../home2.jpeg" srcset="../images/optimized/villa-pineta-640.webp 640w, ../images/optimized/villa-pineta-960.webp 960w, ../images/optimized/villa-pineta-1448.webp 1448w" sizes="100vw" alt="Villa with red shutters among the pines" width="1448" height="1086" aria-hidden="true">
         <div class="hero-controls" hidden>
           <button type="button" id="hero-prev" class="icon-button" aria-label="Previous photo"><span class="arrow left" aria-hidden="true"></span></button>
           <button type="button" class="slide-dot" data-slide="0" aria-label="Show photo 1" aria-pressed="true"></button>
@@ -181,7 +199,7 @@
 
     <section id="villa" class="section villa-section" aria-labelledby="villa-title">
       <div class="wrap villa-grid">
-        <figure class="villa-photo"><img src="../home2.jpeg" alt="Pacific Apartments villa among the pines" width="1448" height="1086" loading="lazy"></figure>
+        <figure class="villa-photo"><img src="../home2.jpeg" srcset="../images/optimized/villa-pineta-640.webp 640w, ../images/optimized/villa-pineta-960.webp 960w, ../images/optimized/villa-pineta-1448.webp 1448w" sizes="(max-width: 650px) 90vw, (max-width: 1422px) 53vw, 746px" alt="Pacific Apartments villa among the pines" width="1448" height="1086" loading="lazy"></figure>
         <div class="villa-copy">
           <span class="olive-sprig" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
           <p class="eyebrow">The villa</p>
@@ -247,19 +265,19 @@
         </div>
         <div class="destinations">
           <article class="destination-feature"><a href="https://www.google.com/maps/search/?api=1&amp;query=Spiagge%20Castellaneta%20Marina" target="_blank" rel="noopener">
-            <img src="../castellanetamarina.jpeg" alt="Castellaneta Marina" width="525" height="394" loading="lazy">
+            <img src="../castellanetamarina.jpeg" alt="Beach and pinewoods at Castellaneta Marina" width="525" height="394" loading="lazy">
             <div class="destination-copy"><h3>Castellaneta Marina</h3><span class="arrow up-right" aria-hidden="true"></span><p>Golden beaches and Mediterranean pine forests</p></div>
           </a></article>
           <article><a href="https://www.google.com/maps/search/?api=1&amp;query=Sassi%20di%20Matera" target="_blank" rel="noopener">
-            <img src="../matera.jpeg" alt="Matera" width="1672" height="941" loading="lazy">
+            <img src="../images/optimized/matera-1200.webp" alt="Panoramic view of the Sassi of Matera" width="1672" height="941" loading="lazy">
             <div class="destination-copy"><h3>Matera</h3><span class="arrow up-right" aria-hidden="true"></span><p>The Sassi, a UNESCO World Heritage Site</p></div>
           </a></article>
           <article><a href="https://www.google.com/maps/search/?api=1&amp;query=Tavole%20Palatine%20Metaponto" target="_blank" rel="noopener">
-            <img src="../metaponto.jpeg" alt="Metaponto" width="2121" height="1414" loading="lazy">
+            <img src="../images/optimized/metaponto-1200.webp" alt="Columns of the Tavole Palatine in Metaponto" width="2121" height="1414" loading="lazy">
             <div class="destination-copy"><h3>Metaponto</h3><span class="arrow up-right" aria-hidden="true"></span><p>The Tavole Palatine and Magna Graecia</p></div>
           </a></article>
           <article><a href="https://www.google.com/maps/search/?api=1&amp;query=Castello%20Aragonese%20Taranto" target="_blank" rel="noopener">
-            <img src="../taranto.jpeg" alt="Taranto" width="750" height="563" loading="lazy">
+            <img src="../taranto.jpeg" alt="View of the Taranto waterfront" width="750" height="563" loading="lazy">
             <div class="destination-copy"><h3>Taranto</h3><span class="arrow up-right" aria-hidden="true"></span><p>Aragonese Castle, the Swing Bridge and the MArTA Museum</p></div>
           </a></article>
         </div>
