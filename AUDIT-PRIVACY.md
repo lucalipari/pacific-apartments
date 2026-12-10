@@ -44,3 +44,10 @@ Il proxy dell’anteprima ha restituito un 403 durante il tentativo di consultar
 - [Regolamento (UE) 2016/679](https://eur-lex.europa.eu/eli/reg/2016/679/oj), in particolare artt. 5–7, 12–22, 28 e 44–49.
 - [Codice privacy italiano, art. 122](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2003-06-30;196).
 - [Garante, Linee guida cookie e altri strumenti di tracciamento, 10 giugno 2021](https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9677876).
+
+## Collaudo dell’anteprima finale
+
+- Il commit SEO di `main` è incluso nel ramo di anteprima. I file sitemap, robots, chiave IndexNow e metadati SEO delle sei pagine coincidono con `main`.
+- Hostex continua a caricare lo snippet di produzione indipendentemente dal consenso espresso nel banner, che controlla solo la mappa. Il collaudo con risposte simulate dimostra l'avvio del widget e il comportamento del sito, mentre l'inventario dei cookie Hostex e l'esito delle prenotazioni e dei pagamenti reali restano da verificare.
+- Il proxy nega l’accesso alle fonti dei marchi Airbnb, Booking.com e Vrbo. In assenza di file ufficiali con condizioni d’uso verificabili, il pannello usa etichette testuali collegate agli URL degli annunci già configurati. WhatsApp mantiene il pulsante verde.
+- L’invio Netlify Forms e l’eventuale iscrizione separata alla newsletter sono collaudati con risposte simulate. La consegna delle notifiche Gmail richiede una verifica su Netlify.

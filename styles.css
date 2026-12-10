@@ -288,7 +288,7 @@ hostex-booking-widget { display: block; width: 100%; max-width: 100%; }
   flex: 1;
   gap: 20px;
 }
-.booking-channels ul { display: grid; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.booking-channels ul { display: grid; gap: clamp(8px, 1vw, 12px); list-style: none; margin: 0; padding: 0; }
 .booking-channels .channel-button {
   display: flex;
   flex-wrap: wrap;
@@ -309,7 +309,15 @@ hostex-booking-widget { display: block; width: 100%; max-width: 100%; }
   text-align: center;
 }
 .booking-channels a.channel-button:hover { border-color: #b7a688; background: var(--sand-light); }
-.booking-channels small { flex-basis: 100%; color: var(--muted); font-weight: 400; }
+.booking-channels li .channel-button {
+  position: relative;
+  padding-inline: 33px;
+}
+.booking-channels li .arrow {
+  position: absolute;
+  inset-inline-end: 13px;
+  color: var(--bronze);
+}
 .booking-channels .channel-contact {
   display: grid;
   gap: 12px;
