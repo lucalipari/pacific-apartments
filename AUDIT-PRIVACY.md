@@ -49,5 +49,5 @@ Il proxy dell’anteprima ha restituito un 403 durante il tentativo di consultar
 
 - Il commit SEO di `main` è incluso nel ramo di anteprima. I file sitemap, robots, chiave IndexNow e metadati SEO delle sei pagine coincidono con `main`.
 - Hostex continua a caricare lo snippet di produzione indipendentemente dal consenso espresso nel banner, che controlla solo la mappa. Il collaudo con risposte simulate dimostra l'avvio del widget e il comportamento del sito, mentre l'inventario dei cookie Hostex e l'esito delle prenotazioni e dei pagamenti reali restano da verificare.
-- Il proxy nega l’accesso alle fonti dei marchi Airbnb, Booking.com e Vrbo. In assenza di file ufficiali con condizioni d’uso verificabili, il pannello usa etichette testuali collegate agli URL degli annunci già configurati. WhatsApp mantiene il pulsante verde.
+- Il pannello usa le tre immagini JPEG fornite dal titolare via GitHub. Le copie WebP locali preservano colori e proporzioni, con ritaglio del margine esterno. Gli URL degli annunci sono quelli già configurati e WhatsApp mantiene il pulsante verde. Il proxy impedisce una verifica indipendente delle linee guida dei marchi.
 - L’invio Netlify Forms e l’eventuale iscrizione separata alla newsletter sono collaudati con risposte simulate. La consegna delle notifiche Gmail richiede una verifica su Netlify.
