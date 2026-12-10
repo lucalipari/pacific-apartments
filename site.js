@@ -1,3 +1,42 @@
+const messages = JSON.parse(document.querySelector('#site-messages').textContent);
+const languageLinks = [...document.querySelectorAll('.language-options a[hreflang]')];
+const languagePreference = document.querySelector('.language-preference');
+const preferenceKey = 'pacific-preferred-language';
+
+function updateLanguagePreference() {
+  let saved;
+  try {
+    saved = localStorage.getItem(preferenceKey);
+  } catch {
+    // The selector still works when storage is disabled.
+  }
+  const preferred = languageLinks.find(link => link.hreflang === saved);
+  const detected = (navigator.languages?.length ? navigator.languages : [navigator.language])
+    .map(locale => locale.toLowerCase().split('-')[0])
+    .map(code => languageLinks.find(link => link.hreflang === code))
+    .find(Boolean);
+  const suggested = preferred || detected;
+  if (!suggested) return;
+
+  const name = document.createElement('bdi');
+  name.lang = suggested.hreflang;
+  name.textContent = suggested.querySelector('span:not(.language-flag)').textContent;
+  languagePreference.replaceChildren(`${preferred ? messages.preferredLanguage : messages.browserLanguage}: `, name);
+  languagePreference.hidden = false;
+}
+
+languageLinks.forEach(link => {
+  link.addEventListener('click', () => {
+    try {
+      localStorage.setItem(preferenceKey, link.hreflang);
+    } catch {
+      // Navigation does not depend on storage.
+    }
+  });
+});
+updateLanguagePreference();
+window.addEventListener('pageshow', updateLanguagePreference);
+
 const menu = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#navigation');
 const compactNavigation = matchMedia('(max-width: 980px)');
@@ -84,7 +123,7 @@ function showSlide(index) {
 function setSlideshow(playing) {
   clearInterval(slideTimer);
   slideTimer = undefined;
-  play.setAttribute('aria-label', playing ? 'Metti in pausa lo slideshow' : 'Riproduci lo slideshow');
+  play.setAttribute('aria-label', playing ? messages.pauseSlideshow : messages.playSlideshow);
   play.classList.toggle('is-playing', playing);
   if (!playing) return;
   slideTimer = setInterval(() => {
@@ -106,11 +145,11 @@ const widgetElement = 'hostex-booking-widget';
 const widgetScript = document.createElement('script');
 widgetScript.type = 'module';
 widgetScript.src = 'https://hostex.io/app/assets/js/hostex-widget.js?version=1796827973275';
-hostexStatus.textContent = 'Caricamento delle prenotazioni…';
+hostexStatus.textContent = messages.bookingLoading;
 
 function showHostexUnavailable() {
   clearTimeout(widgetTimeout);
-  hostexStatus.textContent = 'Hostex non è disponibile al momento. Puoi consultare Airbnb o usare il modulo di richiesta.';
+  hostexStatus.textContent = messages.bookingUnavailable;
 }
 
 const widgetTimeout = setTimeout(showHostexUnavailable, 15000);
@@ -133,12 +172,12 @@ const todayLocal = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
 
 function validateDates() {
   const validOrder = !arrival.value || !departure.value || departure.value > arrival.value;
-  departure.setCustomValidity(validOrder ? '' : 'La data di partenza deve essere successiva alla data di arrivo.');
+  departure.setCustomValidity(validOrder ? '' : messages.dateOrder);
 }
 
 function validateText() {
-  fullName.setCustomValidity(fullName.value.trim() ? '' : 'Inserisci nome e cognome.');
-  message.setCustomValidity(message.value.trim() ? '' : 'Inserisci un messaggio.');
+  fullName.setCustomValidity(fullName.value.trim() ? '' : messages.fullNameRequired);
+  message.setCustomValidity(message.value.trim() ? '' : messages.messageRequired);
 }
 
 arrival.min = todayLocal;
@@ -147,6 +186,16 @@ arrival.addEventListener('input', validateDates);
 departure.addEventListener('input', validateDates);
 fullName.addEventListener('input', validateText);
 message.addEventListener('input', validateText);
+
+request.addEventListener('input', event => event.target.setCustomValidity(''), true);
+request.addEventListener('invalid', event => {
+  const field = event.target;
+  const { badInput, rangeUnderflow, typeMismatch, valueMissing } = field.validity;
+  if (badInput) field.setCustomValidity(messages.invalidDate);
+  else if (rangeUnderflow) field.setCustomValidity(messages.pastDate);
+  else if (typeMismatch) field.setCustomValidity(messages.invalidEmail);
+  else if (valueMissing && !field.validity.customError) field.setCustomValidity(messages.fieldRequired);
+}, true);
 
 request.addEventListener('submit', async event => {
   event.preventDefault();
@@ -157,7 +206,7 @@ request.addEventListener('submit', async event => {
   if (!request.reportValidity()) return;
 
   submitRequest.disabled = true;
-  requestStatus.textContent = 'Invio in corso…';
+  requestStatus.textContent = messages.sending;
   try {
     const response = await fetch(request.action, {
       method: 'POST',
@@ -170,9 +219,9 @@ request.addEventListener('submit', async event => {
     validateDates();
     fullName.setCustomValidity('');
     message.setCustomValidity('');
-    requestStatus.textContent = 'Grazie per averci contattato! Abbiamo ricevuto la tua richiesta e ti risponderemo al più presto.';
+    requestStatus.textContent = messages.sent;
   } catch {
-    requestStatus.textContent = 'Non è stato possibile inviare la richiesta. Riprova tra poco.';
+    requestStatus.textContent = messages.sendError;
   } finally {
     submitRequest.disabled = false;
   }
@@ -191,7 +240,7 @@ function showPhoto(index) {
   largePhoto.src = photo.href;
   largePhoto.alt = photo.querySelector('img').alt;
   photoCaption.textContent = largePhoto.alt;
-  photoPosition.textContent = `${currentPhoto + 1} di ${gallery.length}`;
+  photoPosition.textContent = messages.photoPosition.replace('{current}', currentPhoto + 1).replace('{total}', gallery.length);
   if (!lightbox.open) lightbox.showModal();
 }
 

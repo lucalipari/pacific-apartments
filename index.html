@@ -8,6 +8,19 @@
   <link rel="preload" href="fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="site.js" defer></script>
+  <!-- localized head -->
+  <link rel="canonical" href="https://pacific-apartments.it/">
+  <link rel="alternate" hreflang="it" href="https://pacific-apartments.it/">
+  <link rel="alternate" hreflang="en" href="https://pacific-apartments.it/en/">
+  <link rel="alternate" hreflang="de" href="https://pacific-apartments.it/de/">
+  <link rel="alternate" hreflang="fr" href="https://pacific-apartments.it/fr/">
+  <link rel="alternate" hreflang="nl" href="https://pacific-apartments.it/nl/">
+  <link rel="alternate" hreflang="es" href="https://pacific-apartments.it/es/">
+  <link rel="alternate" hreflang="x-default" href="https://pacific-apartments.it/">
+  <script type="application/json" id="site-messages">
+    {"pauseSlideshow": "Metti in pausa lo slideshow", "playSlideshow": "Riproduci lo slideshow", "browserLanguage": "Lingua del browser", "preferredLanguage": "Lingua preferita", "bookingLoading": "Caricamento delle prenotazioni…", "bookingUnavailable": "Hostex non è disponibile al momento. Puoi consultare Airbnb o usare il modulo di richiesta.", "dateOrder": "La data di partenza deve essere successiva alla data di arrivo.", "fullNameRequired": "Inserisci nome e cognome.", "messageRequired": "Inserisci un messaggio.", "fieldRequired": "Compila questo campo.", "invalidEmail": "Inserisci un indirizzo email valido.", "pastDate": "Seleziona una data a partire da oggi.", "invalidDate": "Inserisci una data valida.", "sending": "Invio in corso…", "sent": "Grazie per averci contattato! Abbiamo ricevuto la tua richiesta e ti risponderemo al più presto.", "sendError": "Non è stato possibile inviare la richiesta. Riprova tra poco.", "photoPosition": "{current} di {total}"}
+  </script>
+  <!-- /localized head -->
 </head>
 <body>
   <a class="skip" href="#home">Vai al contenuto</a>
@@ -24,8 +37,18 @@
         <a class="button button-outline" href="#prenota">Prezzi e disponibilità <span class="arrow up-right" aria-hidden="true"></span></a>
       </nav>
       <details class="language">
-        <summary aria-label="Lingua: Italiano">IT</summary>
-        <div><span lang="it" aria-current="true">Italiano</span><span lang="en">English</span><small>In preparazione</small></div>
+        <summary aria-label="Lingua: Italiano"><span class="language-flag" aria-hidden="true">🇮🇹</span>IT</summary>
+        <div class="language-options">
+          <ul role="list" aria-label="Lingua">
+            <li><a href="./" lang="it" hreflang="it" aria-current="page"><span class="language-flag" aria-hidden="true">🇮🇹</span><span>Italiano</span><small aria-hidden="true">IT</small></a></li>
+            <li><a href="./en/" lang="en" hreflang="en"><span class="language-flag" aria-hidden="true">🇬🇧</span><span>English</span><small aria-hidden="true">EN</small></a></li>
+            <li><a href="./de/" lang="de" hreflang="de"><span class="language-flag" aria-hidden="true">🇩🇪</span><span>Deutsch</span><small aria-hidden="true">DE</small></a></li>
+            <li><a href="./fr/" lang="fr" hreflang="fr"><span class="language-flag" aria-hidden="true">🇫🇷</span><span>Français</span><small aria-hidden="true">FR</small></a></li>
+            <li><a href="./nl/" lang="nl" hreflang="nl"><span class="language-flag" aria-hidden="true">🇳🇱</span><span>Nederlands</span><small aria-hidden="true">NL</small></a></li>
+            <li><a href="./es/" lang="es" hreflang="es"><span class="language-flag" aria-hidden="true">🇪🇸</span><span>Español</span><small aria-hidden="true">ES</small></a></li>
+          </ul>
+          <p class="language-preference" hidden></p>
+        </div>
       </details>
     </div>
   </header>

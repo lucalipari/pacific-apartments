@@ -101,7 +101,7 @@ em { font-weight: 500; }
   top: calc(100% + 6px);
   right: 0;
   display: grid;
-  min-width: 142px;
+  min-width: 196px;
   padding: 10px 14px;
   gap: 4px;
   border: 1px solid var(--sand);
@@ -112,7 +112,23 @@ em { font-weight: 500; }
   box-shadow: 0 8px 18px #031d282a;
 }
 .language [aria-current] { font-weight: 750; }
-.language small { color: var(--muted); font-size: .7rem; }
+.language small { color: var(--muted); font-size: .69rem; }
+.language-flag { font-family: "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif; font-size: 1rem; line-height: 1; }
+.language-options ul { display: grid; list-style: none; margin: 0; padding: 0; }
+.language-options a {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 5px 7px;
+  border-radius: 4px;
+  color: var(--navy);
+  text-decoration: none;
+}
+.language-options a:is(:hover, [aria-current]) { background: var(--sand-light); }
+.language-preference { margin-top: 5px; padding: 7px 7px 0; border-top: 1px solid var(--sand); color: var(--muted); font-size: .72rem; }
+
 .button {
   display: inline-flex;
   align-items: center;
@@ -510,6 +526,9 @@ body:has(#lightbox[open]) { overflow: hidden; }
   .footer-inner { grid-template-columns: minmax(0, 1fr); gap: 19px; }
 }
 @media (max-width: 405px) {
+  .header-inner { gap: 8px; }
+  .header-inner .brand { width: 120px; }
+  .language summary { gap: 5px; padding-inline: 5px; }
   .form-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
