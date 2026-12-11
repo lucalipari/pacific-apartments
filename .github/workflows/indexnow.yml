@@ -1,0 +1,40 @@
+name: IndexNow after production deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      base:
+        description: Optional previous commit SHA (empty submits all sitemap URLs)
+        required: false
+        type: string
+      send:
+        description: Submit for real (otherwise dry run)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: indexnow-production
+  cancel-in-progress: false
+jobs:
+  notify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Select URLs and verify deployment
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID }}
+          BASE: ${{ github.event.before || inputs.base }}
+          SEND: ${{ github.event_name == 'push' || inputs.send }}
+        run: |
+          if [ "$SEND" = true ]; then
+            python3 scripts/indexnow.py --base "$BASE" --send
+          else
+            python3 scripts/indexnow.py --base "$BASE"
+          fi
