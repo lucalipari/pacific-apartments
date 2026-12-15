@@ -26,9 +26,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
       - name: Select URLs and verify deployment
         env:
-          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_AUTH_TOKEN: ${{ (github.event_name == 'push' || inputs.send) && secrets.NETLIFY_AUTH_TOKEN || '' }}
           NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID }}
           BASE: ${{ github.event.before || inputs.base }}
           SEND: ${{ github.event_name == 'push' || inputs.send }}
