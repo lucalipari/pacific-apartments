@@ -1,0 +1,64 @@
+name: IndexNow read-only production check
+on:
+  push:
+    branches: [indexnow-auto-v1]
+    paths: [.github/workflows/indexnow-readonly-check.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check published deploy using GET only
+        env:
+          SITE: ${{ vars.NETLIFY_SITE_ID }}
+          TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+        run: |
+          python3 -I - <<'PY'
+          import http.client, json, os, re, sys
+          site, token = os.environ.pop("SITE"), os.environ.pop("TOKEN")
+          print("Site configured:", bool(site), "Token configured:", bool(token))
+          if not re.fullmatch("[a-zA-Z0-9_-]+", site) or not token:
+              sys.exit(1)
+          try:
+              conn = http.client.HTTPSConnection("api.netlify.com", timeout=20)
+              conn.request("GET", "/api/v1/sites/"+site, headers={"Authorization":"Bearer "+token})
+              response = conn.getresponse()
+              print("Netlify GET status:", response.status)
+              if response.status != 200:
+                  sys.exit(1)
+              data = json.load(response)
+              deploy = data.get("published_deploy") or {}
+              sha = deploy.get("commit_ref")
+              checks = {
+                  "domain": data.get("custom_domain") == "pacific-apartments.it",
+                  "ready": deploy.get("state") == "ready",
+                  "production": deploy.get("context") == "production",
+                  "main branch": deploy.get("branch") == "main",
+                  "matches main at audit": sha == "c8ee4d898fa1eca0b556e7cfbdbb00e3ab89a68d"
+              }
+              print(checks)
+              print("Published:", sha if re.fullmatch("[a-f0-9]{40}",sha or "") else "unknown")
+              conn.request("GET", "/api/v1/sites/"+site+"/deploys?per_page=5",headers={"Authorization":"Bearer "+token})
+              for item in json.load(conn.getresponse()):
+                  print("Production:",item.get("context")=="production","current:",item.get("commit_ref")=="c8ee4d898fa1eca0b556e7cfbdbb00e3ab89a68d","state:",item.get("state"))
+              if not all(checks.values()):
+                  sys.exit(1)
+          except Exception:
+              sys.exit("Netlify check failed")
+          PY
+
+      - name: Compare public resources
+        if: always()
+        run: |
+          PYTHONPATH=scripts python3 - <<'PY'
+          import indexnow as a
+          from pathlib import Path
+          pages=a.urls(Path('sitemap.xml').read_bytes())
+          for u in sorted(pages|{a.ROOT+'/sitemap.xml',a.ROOT+'/'+a.KEY+'.txt'}):
+              print(u,a.matches_public(u,Path(a.page(u)).read_bytes(),u in pages))
+          PY
