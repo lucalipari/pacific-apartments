@@ -46,6 +46,9 @@ jobs:
               conn.request("GET", "/api/v1/sites/"+site+"/deploys?per_page=5",headers={"Authorization":"Bearer "+token})
               for item in json.load(conn.getresponse()):
                   print("Production:",item.get("context")=="production","current:",item.get("commit_ref")=="c8ee4d898fa1eca0b556e7cfbdbb00e3ab89a68d","state:",item.get("state"))
+                  if item.get("commit_ref")=="c8ee4d898fa1eca0b556e7cfbdbb00e3ab89a68d":
+                      err=str(item.get("error_message")).replace(token,"[masked]").replace(site,"[site]")
+                      print("Reason:",re.sub(r"[a-zA-Z0-9_=-]{20,}|https?://\S+|\S+@\S+","[masked]",err)[:300])
               if not all(checks.values()):
                   sys.exit(1)
           except Exception:
