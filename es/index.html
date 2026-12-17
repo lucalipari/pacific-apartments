@@ -8,6 +8,7 @@
   <link rel="preload" href="../fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../styles.css">
   <script src="../site.js" defer></script>
+  <script src="../consent.js" defer></script>
   <!-- localized head -->
   <link rel="canonical" href="https://pacific-apartments.it/es/">
   <link rel="alternate" hreflang="it" href="https://pacific-apartments.it/">
@@ -166,7 +167,7 @@
             <label>Número de teléfono (opcional) <input id="phone" name="telefono" type="tel" autocomplete="tel"></label>
             <label>Mensaje <textarea id="message" name="messaggio" rows="3" required></textarea></label>
             <div class="booking-actions">
-              <p id="request-privacy" class="note">Los datos del formulario se envían a través de Netlify Forms para gestionar tu solicitud y responderte. El número de teléfono es opcional.</p>
+              <p id="request-privacy" class="note">Luca Lipari usa los datos para gestionar y responder a tu solicitud mediante Netlify Forms. El número de teléfono es opcional. <a href="privacy.html">Política de privacidad</a></p>
               <button type="submit" class="button button-navy">Enviar solicitud <span class="arrow up-right" aria-hidden="true"></span></button>
               <p id="status" class="note form-status" role="status"></p>
             </div>
@@ -337,7 +338,12 @@
           <div><h2 id="map-title">Cómo llegar</h2><p>Via Richard Gordon, 5 · Castellaneta Marina · Apulia</p></div>
           <a class="button button-outline" href="https://www.google.com/maps/search/?api=1&amp;query=40.463891%2C16.935323" target="_blank" rel="noopener">Abrir el mapa <span class="arrow up-right" aria-hidden="true"></span></a>
         </div>
-        <iframe class="map" title="Mapa de Pacific Apartments – Via Richard Gordon 5" src="https://maps.google.com/maps?q=40.463891%2C16.935323&amp;z=17&amp;output=embed" width="1200" height="360" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="map-placeholder" data-service-placeholder="maps">
+          <p>Para ver el mapa integrado, activa Google Maps en las preferencias de cookies.</p>
+          <button type="button" class="button button-outline" data-cookie-preferences hidden>Preferencias de cookies</button>
+        </div>
+        <template id="maps-template"><iframe class="map" title="Mapa de Pacific Apartments – Via Richard Gordon 5" src="https://maps.google.com/maps?q=40.463891%2C16.935323&amp;z=17&amp;output=embed" width="1200" height="360" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></template>
+        <div id="maps-mount"></div>
       </div>
     </section>
   </main>
@@ -355,6 +361,11 @@
         <div><dt>CIR</dt><dd>073003C200098156</dd></div>
         <div><dt>CIN</dt><dd>IT073003C200098156</dd></div>
       </dl>
+      <nav class="footer-policy" aria-label="Privacidad y cookies">
+        <a href="privacy.html">Política de privacidad</a>
+        <a href="cookies.html">Política de cookies</a>
+        <button type="button" data-cookie-preferences hidden>Preferencias de cookies</button>
+      </nav>
     </div>
   </footer>
 
@@ -367,5 +378,32 @@
       <button id="photo-next" type="button" class="icon-button" aria-label="Foto siguiente"><span class="arrow right" aria-hidden="true"></span></button>
     </div>
   </dialog>
+  <!-- consent interface -->
+  <section id="cookie-banner" class="cookie-banner" aria-labelledby="cookie-title" hidden>
+    <div>
+      <h2 id="cookie-title">Cookies y servicios externos</h2>
+      <p>Puedes elegir si se carga el mapa integrado de Google. El calendario y las reservas siguen disponibles. <a href="cookies.html">Política de cookies</a></p>
+    </div>
+    <button type="button" class="cookie-close" data-cookie-reject aria-label="Cerrar y dejar el mapa desactivado">×</button>
+    <div class="cookie-actions">
+      <button type="button" class="button button-outline" data-cookie-reject>Rechazar todo</button>
+      <button type="button" class="button button-outline" data-cookie-preferences>Personalizar</button>
+      <button type="button" class="button button-outline" data-cookie-accept>Aceptar todo</button>
+    </div>
+  </section>
+  <dialog id="cookie-dialog" class="cookie-dialog" aria-labelledby="cookie-dialog-title">
+    <h2 id="cookie-dialog-title">Preferencias de cookies</h2>
+    <p>Puedes activar o desactivar el mapa de Google en cualquier momento desde el pie de página. <a href="cookies.html">Política de cookies</a></p>
+    <form method="dialog" id="cookie-options">
+      <label><input type="checkbox" name="maps"><span><strong>Mapa de Google</strong><small>Muestra el mapa interactivo dentro del sitio.</small></span></label>
+      <div class="cookie-actions">
+        <button type="button" class="button button-outline" data-cookie-reject>Rechazar todo</button>
+        <button type="button" class="button button-outline" data-cookie-accept>Aceptar todo</button>
+        <button type="submit" class="button button-outline">Guardar preferencias</button>
+        <button type="button" class="button button-outline" data-cookie-cancel>Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+  <!-- /consent interface -->
 </body>
 </html>

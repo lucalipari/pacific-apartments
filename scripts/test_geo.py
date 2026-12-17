@@ -140,7 +140,9 @@ class GeoTests(unittest.TestCase):
             subprocess.run([sys.executable, str(dest / "scripts/build_languages.py")], check=True, cwd=dest)
             for lang in LANGS:
                 path = page_path(lang).relative_to(ROOT)
-                self.assertEqual((dest / path).read_bytes(), (ROOT / path).read_bytes())
+                for name in ("index.html", "privacy.html", "cookies.html"):
+                    page = path.with_name(name)
+                    self.assertEqual((dest / page).read_bytes(), (ROOT / page).read_bytes())
             self.assertEqual((dest / "sitemap.xml").read_bytes(), (ROOT / "sitemap.xml").read_bytes())
 
 
