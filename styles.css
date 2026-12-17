@@ -153,6 +153,7 @@ em { font-weight: 500; }
 .button-navy { color: var(--white); background: var(--navy); }
 .button-navy:hover { background: #234a5e; }
 .text-link { display: inline-flex; align-items: center; gap: 10px; font-size: .86rem; font-weight: 700; text-underline-offset: .36em; text-decoration-color: #b89770; }
+#all-photos { padding-inline-end: 5px; }
 .text-link:hover { text-decoration-color: currentColor; }
 
 .hero {
