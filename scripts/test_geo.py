@@ -58,7 +58,7 @@ class GeoTests(unittest.TestCase):
                 description = [a["content"] for t, a in tags if t == "meta" and a.get("name") == "description"]
                 self.assertEqual(len(description), 1)
                 self.assertIn("100 m²", description[0])
-                self.assertIn("300 m", description[0])
+                self.assertIn("100 m", description[0])
 
     def test_schema_consistency(self):
         for lang in LANGS:
@@ -83,7 +83,7 @@ class GeoTests(unittest.TestCase):
                 self.assertIs(place["petsAllowed"], True)
                 features = {a["name"]: a["value"] for a in place["amenityFeature"]}
                 self.assertEqual(features["parkingSpaces"], 2)
-                self.assertEqual(features["approximateDistanceToBeach"], 300)
+                self.assertEqual(features["approximateDistanceToBeach"], 100)
                 self.assertEqual(features["internetType"], "Free")
                 for name in ("ac", "wifi", "kitchen", "outdoorGrill", "patio", "tv", "washerDryer",
                              "privateParking", "garden", "veranda", "dishwasher", "outdoorShower", "linenIncluded"):

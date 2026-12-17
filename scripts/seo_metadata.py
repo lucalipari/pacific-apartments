@@ -92,7 +92,7 @@ def social_and_schema(html, language, canonical, site):
                 )
             ] + [
                 {"@type": "LocationFeatureSpecification", "name": "approximateDistanceToBeach",
-                 "value": 300, "unitCode": "MTR"}
+                 "value": 100, "unitCode": "MTR"}
             ],
         },
     }
