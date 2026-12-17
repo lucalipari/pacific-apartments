@@ -38,6 +38,7 @@ MESSAGES = {
     "photoPosition": "{current} di {total}",
 }
 UNCHANGED = {
+    "Netlify", "Hostex", "Google", "Stripe", "PayPal",
     "Pacific", "Apartments", "Pacific Apartments", "Castellaneta Marina",
     "Pacific Apartments Castellaneta Marina", "Airbnb", "Booking.com", "Vrbo",
     "WhatsApp", "Matera", "Metaponto", "Taranto", "Via Richard Gordon, 5 · Castellaneta Marina",
