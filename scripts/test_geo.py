@@ -16,7 +16,7 @@ LANGS = ("it", "en", "de", "fr", "nl", "es")
 SITE = "https://pacific-apartments.it"
 URLS = {lang: SITE + ("/" if lang == "it" else f"/{lang}/") for lang in LANGS}
 PORTALS = {
-    "https://www.airbnb.it/h/pacific-apartments",
+    "https://www.airbnb.it/rooms/657112256883689577",
     "https://www.booking.com/Share-Ek3tgB",
     "https://www.vrbo.com/it-it/affitto-vacanze/p11465913",
 }
@@ -58,7 +58,7 @@ class GeoTests(unittest.TestCase):
                 description = [a["content"] for t, a in tags if t == "meta" and a.get("name") == "description"]
                 self.assertEqual(len(description), 1)
                 self.assertIn("100 m²", description[0])
-                self.assertIn("300 m", description[0])
+                self.assertRegex(description[0], r"100 m(?!²)")
 
     def test_schema_consistency(self):
         for lang in LANGS:
@@ -83,7 +83,7 @@ class GeoTests(unittest.TestCase):
                 self.assertIs(place["petsAllowed"], True)
                 features = {a["name"]: a["value"] for a in place["amenityFeature"]}
                 self.assertEqual(features["parkingSpaces"], 2)
-                self.assertEqual(features["approximateDistanceToBeach"], 300)
+                self.assertEqual(features["approximateDistanceToBeach"], 100)
                 self.assertEqual(features["internetType"], "Free")
                 for name in ("ac", "wifi", "kitchen", "outdoorGrill", "patio", "tv", "washerDryer",
                              "privateParking", "garden", "veranda", "dishwasher", "outdoorShower", "linenIncluded"):
@@ -97,7 +97,7 @@ class GeoTests(unittest.TestCase):
                 html = page_path(lang).read_text(encoding="utf-8")
                 faq = re.search(r'<section id="faq".*?</section>', html, re.S).group()
                 pairs = re.findall(r'<details>\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>\s*</details>', faq, re.S)
-                self.assertEqual(len(pairs), 10)
+                self.assertEqual(len(pairs), 11)
                 self.assertTrue(all(q.strip() and a.strip() for q, a in pairs))
                 tags = Page(html).tags
                 ids = Counter(a["id"] for _, a in tags if "id" in a)
@@ -117,6 +117,24 @@ class GeoTests(unittest.TestCase):
                 self.assertTrue(PORTALS.issubset(links))
                 self.assertIn("https://wa.me/393471009004", links)
                 self.assertLess(html.index('id="prenota"'), html.index('id="faq"'))
+
+    def test_listing_identity(self):
+        summary = (ROOT / "llms.txt").read_text(encoding="utf-8")
+        self.assertIn("100 metres", summary)
+        for lang in LANGS:
+            with self.subTest(lang=lang):
+                html = page_path(lang).read_text(encoding="utf-8")
+                data = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)[1])
+                faq = re.search(r'<section id="faq".*?</section>', html, re.S)[0]
+                self.assertNotRegex(html, r"\b300 [mM]")
+                self.assertIn(data["identifier"], faq)
+                self.assertIn(data["identifier"], summary)
+                self.assertIn("pacific-apartments.it", faq)
+                for minutes in (3, 4):
+                    title = f"Villa immersa in pineta a {minutes} minuti dalla spiaggia"
+                    self.assertIn(title, data["alternateName"])
+                    self.assertIn(title, faq)
+                    self.assertIn(title, summary)
 
     def test_llms_and_robots(self):
         summary = (ROOT / "llms.txt").read_text(encoding="utf-8")

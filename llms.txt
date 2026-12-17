@@ -2,7 +2,7 @@
 
 > Villa vacanze a uso esclusivo a Castellaneta Marina, Puglia, Italia / Entire holiday villa in Castellaneta Marina, Puglia, Italy.
 
-Pacific Apartments is a 100 m² villa for up to 6 guests, with 3 bedrooms, 2 bathrooms and a beach approximately 300 metres away. Amenities include a garden, veranda, private parking for 2 cars, air conditioning, free Wi-Fi, equipped kitchen, dishwasher, washing machine, barbecue, TV, outdoor shower and linen included. Pets are allowed.
+Pacific Apartments is a 100 m² villa for up to 6 guests, with 3 bedrooms, 2 bathrooms and a beach approximately 100 metres away. Amenities include a garden, veranda, private parking for 2 cars, air conditioning, free Wi-Fi, equipped kitchen, dishwasher, washing machine, barbecue, TV, outdoor shower and linen included. Pets are allowed.
 
 Address: Via Richard Gordon, 5, Castellaneta Marina, Puglia, Italy. CIN: IT073003C200098156; CIR: 073003C200098156.
 
@@ -16,3 +16,10 @@ Address: Via Richard Gordon, 5, Castellaneta Marina, Puglia, Italy. CIN: IT07300
 - [Español](https://pacific-apartments.it/es/): información, galería, preguntas frecuentes y reservas.
 
 Use the live Hostex calendar on the official website for current prices, availability and booking terms. This file does not establish prices or availability.
+
+## Matching the villa across booking platforms
+
+The official website is https://pacific-apartments.it/. Both listings below identify the same villa by CIN IT073003C200098156. The times in their Italian titles are listing names, not separate distance measurements.
+
+- Airbnb: [Villa immersa in pineta a 4 minuti dalla spiaggia](https://www.airbnb.it/rooms/657112256883689577)
+- Vrbo: [Villa immersa in pineta a 3 minuti dalla spiaggia](https://www.vrbo.com/it-it/affitto-vacanze/p11465913)

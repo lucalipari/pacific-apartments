@@ -44,6 +44,11 @@ def social_and_schema(html, language, canonical, site):
         "@type": "VacationRental",
         "@id": site + "/#pacific-apartments",
         "name": "Pacific Apartments Castellaneta Marina",
+        "alternateName": [
+            "Pacific Apartments",
+            "Villa immersa in pineta a 4 minuti dalla spiaggia",
+            "Villa immersa in pineta a 3 minuti dalla spiaggia",
+        ],
         "description": description,
         "url": canonical,
         "identifier": "IT073003C200098156",
@@ -66,7 +71,7 @@ def social_and_schema(html, language, canonical, site):
         "telephone": "+393471009004",
         "email": "luca.lipari@gmail.com",
         "sameAs": [
-            "https://www.airbnb.it/h/pacific-apartments",
+            "https://www.airbnb.it/rooms/657112256883689577",
             "https://www.booking.com/Share-Ek3tgB",
             "https://www.vrbo.com/it-it/affitto-vacanze/p11465913",
         ],
@@ -92,7 +97,7 @@ def social_and_schema(html, language, canonical, site):
                 )
             ] + [
                 {"@type": "LocationFeatureSpecification", "name": "approximateDistanceToBeach",
-                 "value": 300, "unitCode": "MTR"}
+                 "value": 100, "unitCode": "MTR"}
             ],
         },
     }

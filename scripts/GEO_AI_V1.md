@@ -3,7 +3,7 @@
 Ricostruzione dalla versione main c8ee4d898fa1eca0b556e7cfbdbb00e3ab89a68d, non recupero byte-per-byte dell'anteprima precedente del 15 dicembre.
 
 ## Modifiche
-- Sei pagine HTML statiche: descrizioni e meta description, dati della villa, dieci FAQ native accessibili anche senza JavaScript.
+- Sei pagine HTML statiche: descrizioni e meta description, dati della villa, undici FAQ native accessibili anche senza JavaScript.
 - Schema.org VacationRental/Accommodation: superficie, camere, bagni, capienza, animali, servizi e portali verificati rispetto a quelli già presenti nel sito. I nomi delle amenityFeature riconosciuti da Google sono in inglese; le ulteriori caratteristiche sono descrittive Schema.org, non necessariamente supportate da Google.
 - llms.txt: riepilogo sperimentale, con link alle sei pagine ufficiali. Non è un requisito di Google Search e non garantisce indicizzazione o citazioni.
 - CSS aggiuntivo limitato al nuovo blocco FAQ. Non si aggiungono immagini, script esterni, cookie, servizi a pagamento o dipendenze.
