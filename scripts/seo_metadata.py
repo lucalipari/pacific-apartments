@@ -65,9 +65,35 @@ def social_and_schema(html, language, canonical, site):
         "geo": {"@type": "GeoCoordinates", "latitude": 40.463891, "longitude": 16.935323},
         "telephone": "+393471009004",
         "email": "luca.lipari@gmail.com",
+        "sameAs": [
+            "https://www.airbnb.it/h/pacific-apartments",
+            "https://www.booking.com/Share-Ek3tgB",
+            "https://www.vrbo.com/it-it/affitto-vacanze/p11465913",
+        ],
         "containsPlace": {
             "@type": "Accommodation",
+            "additionalType": "EntirePlace",
             "occupancy": {"@type": "QuantitativeValue", "maxValue": 6},
+            "floorSize": {"@type": "QuantitativeValue", "value": 100, "unitCode": "MTK"},
+            "numberOfBedrooms": 3,
+            "numberOfBathroomsTotal": 2,
+            "petsAllowed": True,
+            "amenityFeature": [
+                {"@type": "LocationFeatureSpecification", "name": name, "value": value}
+                for name, value in (
+                    ("ac", True), ("wifi", True), ("internetType", "Free"),
+                    ("kitchen", True), ("outdoorGrill", True), ("patio", True),
+                    ("tv", True), ("washerDryer", True), ("beachAccess", True),
+                    ("privateParking", True), ("parkingSpaces", 2),
+                    ("garden", True), ("veranda", True), ("dishwasher", True),
+                    ("outdoorShower", True), ("linenIncluded", True),
+                    ("licenseNum", "CIN: IT073003C200098156"),
+                    ("licenseNum", "CIR: 073003C200098156"),
+                )
+            ] + [
+                {"@type": "LocationFeatureSpecification", "name": "approximateDistanceToBeach",
+                 "value": 300, "unitCode": "MTR"}
+            ],
         },
     }
     structured_data = json.dumps(listing, ensure_ascii=False).replace("<", "\\u003c")

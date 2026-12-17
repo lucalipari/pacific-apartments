@@ -451,6 +451,27 @@ hostex-booking-widget { display: block; width: 100%; max-width: 100%; }
 .destination-copy span { color: var(--gold); }
 .destination-copy p { grid-column: 1 / -1; color: var(--ivory); font-size: .88rem; }
 
+/* GEO: native FAQ disclosure, scoped to the new section. */
+.faq-section { border-top: 1px solid var(--line); }
+.faq-wrap { max-width: 880px; }
+.faq-section h2 { overflow-wrap: anywhere; }
+.faq-list { border-top: 1px solid var(--line); }
+.faq-list details { border-bottom: 1px solid var(--line); }
+.faq-list summary {
+  position: relative; cursor: pointer; min-height: 48px; padding: 18px 34px 18px 0;
+  color: var(--navy); font-size: clamp(1rem, 1.5vw, 1.125rem); font-weight: 650;
+  line-height: 1.45; list-style: none; overflow-wrap: anywhere;
+}
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after {
+  content: ""; position: absolute; inset-inline-end: 8px; top: 24px;
+  width: 9px; height: 9px; border: solid var(--bronze); border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.faq-list details[open] summary::after { transform: rotate(225deg); top: 28px; }
+.faq-list summary:hover { color: var(--bronze); }
+.faq-list p { max-width: 75ch; padding: 0 26px 20px 0; color: var(--muted); }
+
 .contact-section { background: var(--sand-light); }
 .map { display: block; width: 100%; height: clamp(260px, 34vw, 400px); border: 1px solid var(--sand); border-radius: 12px; background: var(--ivory); }
 footer { background: var(--navy); color: var(--ivory); }
