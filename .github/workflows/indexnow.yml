@@ -5,11 +5,15 @@ on:
   workflow_dispatch:
     inputs:
       base:
-        description: Optional previous commit SHA (empty submits all sitemap URLs)
+        description: Optional confirmed initial coverage SHA (only used if no V2 receipt exists)
         required: false
         type: string
       send:
-        description: Submit for real (otherwise dry run)
+        description: Submit for real (main only; otherwise dry run)
+        type: boolean
+        default: false
+      verify_only:
+        description: Verify live production without submitting (main only)
         type: boolean
         default: false
 permissions:
@@ -18,8 +22,23 @@ concurrency:
   group: indexnow-production
   cancel-in-progress: false
 jobs:
-  notify:
-    if: github.ref == 'refs/heads/main'
+  review:
+    if: github.event_name == 'workflow_dispatch' && !inputs.send && !inputs.verify_only
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Offline tests and selection (no credentials or submission)
+        env:
+          BASE: ${{ inputs.base }}
+        run: |
+          python3 -m unittest discover -s scripts -p test_indexnow.py
+          python3 scripts/indexnow.py --base "$BASE"
+  verify:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.verify_only && !inputs.send
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -27,15 +46,30 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Select URLs and verify deployment
+      - name: Verify published production without submitting
         env:
-          NETLIFY_AUTH_TOKEN: ${{ (github.event_name == 'push' || inputs.send) && secrets.NETLIFY_AUTH_TOKEN || '' }}
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID }}
-          BASE: ${{ github.event.before || inputs.base }}
-          SEND: ${{ github.event_name == 'push' || inputs.send }}
-        run: |
-          if [ "$SEND" = true ]; then
-            python3 scripts/indexnow.py --base "$BASE" --send
-          else
-            python3 scripts/indexnow.py --base "$BASE"
-          fi
+          BASE: ${{ inputs.base }}
+        run: python3 scripts/indexnow.py --base "$BASE" --verify-only
+  notify-v2:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (inputs.send && !inputs.verify_only))
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Offline regression suite
+        run: python3 -m unittest discover -s scripts -p test_indexnow.py
+      - name: Send verified URLs and record coverage
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID }}
+          GITHUB_TOKEN: ${{ github.token }}
+          BASE: ${{ inputs.base || '' }}
+        run: python3 scripts/indexnow.py --base "$BASE" --history --send
