@@ -84,7 +84,7 @@ def social_and_schema(html, language, canonical, site):
                     ("ac", True), ("wifi", True), ("internetType", "Free"),
                     ("kitchen", True), ("outdoorGrill", True), ("patio", True),
                     ("tv", True), ("washerDryer", True), ("beachAccess", True),
-                    ("privateParking", True), ("parkingSpaces", 2),
+                    ("privateParking", True), ("onSiteParking", True), ("parkingSpaces", 2),
                     ("garden", True), ("veranda", True), ("dishwasher", True),
                     ("outdoorShower", True), ("linenIncluded", True),
                     ("licenseNum", "CIN: IT073003C200098156"),

@@ -83,6 +83,7 @@ class GeoTests(unittest.TestCase):
                 self.assertIs(place["petsAllowed"], True)
                 features = {a["name"]: a["value"] for a in place["amenityFeature"]}
                 self.assertEqual(features["parkingSpaces"], 2)
+                self.assertIs(features["onSiteParking"], True)
                 self.assertEqual(features["approximateDistanceToBeach"], 100)
                 self.assertEqual(features["internetType"], "Free")
                 for name in ("ac", "wifi", "kitchen", "outdoorGrill", "patio", "tv", "washerDryer",
@@ -97,7 +98,7 @@ class GeoTests(unittest.TestCase):
                 html = page_path(lang).read_text(encoding="utf-8")
                 faq = re.search(r'<section id="faq".*?</section>', html, re.S).group()
                 pairs = re.findall(r'<details>\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>\s*</details>', faq, re.S)
-                self.assertEqual(len(pairs), 10)
+                self.assertEqual(len(pairs), 11)
                 self.assertTrue(all(q.strip() and a.strip() for q, a in pairs))
                 tags = Page(html).tags
                 ids = Counter(a["id"] for _, a in tags if "id" in a)
@@ -117,6 +118,28 @@ class GeoTests(unittest.TestCase):
                 self.assertTrue(PORTALS.issubset(links))
                 self.assertIn("https://wa.me/393471009004", links)
                 self.assertLess(html.index('id="prenota"'), html.index('id="faq"'))
+
+    def test_couples_and_on_site_parking(self):
+        expected = {
+            "it": ("coppie", "anche per due persone?", "all’interno della proprietà"),
+            "en": ("couples", "Can two people book Pacific Apartments?", "within the property"),
+            "de": ("Paare", "auch zu zweit buchen?", "auf dem Grundstück"),
+            "fr": ("couples", "pour deux personnes ?", "sur la propriété"),
+            "nl": ("stellen", "Kunnen twee personen Pacific Apartments boeken?", "op eigen terrein"),
+            "es": ("parejas", "para dos personas?", "dentro de la propiedad"),
+        }
+        for lang, (couples, question, on_site) in expected.items():
+            with self.subTest(lang=lang):
+                html = page_path(lang).read_text(encoding="utf-8")
+                description = re.search(r'<meta name="description" content="([^"]*)"', html).group(1)
+                self.assertIn(couples.casefold(), description.casefold())
+                faq = re.search(r'<section id="faq".*?</section>', html, re.S).group()
+                self.assertIn(question.casefold(), faq.casefold())
+                self.assertIn(on_site.casefold(), faq.casefold())
+                self.assertIn(on_site.casefold(), html.casefold())
+        summary = (ROOT / "llms.txt").read_text(encoding="utf-8")
+        self.assertIn("couples (including parties of two)", summary)
+        self.assertIn("2 private parking spaces within the property", summary)
 
     def test_llms_and_robots(self):
         summary = (ROOT / "llms.txt").read_text(encoding="utf-8")
